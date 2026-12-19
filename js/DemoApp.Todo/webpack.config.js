@@ -3,11 +3,11 @@
 //   dist/ui/**         <- federated widgets (remoteEntry.js + chunks)
 // The .NET project 'dotnet/src/DemoApp.Todo' embeds both and registers them.
 //
-// Development with hot reload: 'npm start' (port 3002) and start the shell with
+// Development with hot reload: 'npm start' (port 3003) and start the shell with
 //   webpack serve ... --env moduleDev=todo@http://localhost:3003
 const path = require("path");
 const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
-const CopyWebpackPlugin = require("copy-webpack-plugin");
+const fs = require("fs");
 const { dependencies, devDependencies } = require("./package.json");
 
 module.exports = (env, argv) => {
@@ -74,9 +74,19 @@ module.exports = (env, argv) => {
         },
       }),
 
-      new CopyWebpackPlugin({
-        patterns: [{ from: "src/module.json", to: path.resolve(__dirname, "dist/module.json") }],
-      }),
+      // dist/module.json sits next to the bundle folder (dist/ui) - copied after the build instead of
+      // being emitted as an asset outside output.path (a warning now, an error in webpack 6)
+      {
+        apply(compiler) {
+          compiler.hooks.afterEmit.tap("CopyModuleDescription", () => {
+            fs.mkdirSync(path.resolve(__dirname, "dist"), { recursive: true });
+            fs.copyFileSync(
+              path.resolve(__dirname, "src/module.json"),
+              path.resolve(__dirname, "dist/module.json"),
+            );
+          });
+        },
+      },
     ],
   };
 };
