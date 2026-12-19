@@ -97,9 +97,9 @@ The module bundles reference `ushell-common-components` like any external module
 devDependency (types, `dist/theme.css`); at runtime the shell provides it (module federation,
 `import: false`). They need no sibling repository.
 
-> **Until ushell-common-components 1.3.43 is published** (`dist/theme.css`, the new exports of the
+> **Until ushell-common-components 2.0.0 is published** (`dist/theme.css`, the new exports of the
 > modernization) `npm ci` in `js/*` fails. Workaround: in `UShell.CommonComponents.JS` run
-> `npm run build`, pack it as 1.3.43 and `npm install --no-save <tgz>` in the module folder.
+> `npm run build`, pack it as 2.0.0 and `npm install --no-save <tgz>` in the module folder.
 
 ## How the Depot Management module works
 

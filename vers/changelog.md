@@ -8,7 +8,10 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
-*(none)*
+ - Breaking Change: rebuilt on UniversalBFF (NuGet packages): host `DemoApp.Host` with the modules `depot` (FUSE, declarative guifad), `todo` (own React widget and UJMW service) and `showcase` (CommonComponents); old modules UShellModule/UShellModule2 and the old DepotManagement server removed
+ - Module bundles on Tailwind 4 with the U-Shell theme from the npm package, no references to sibling repositories
+ - Module bundles depend on ushell-common-components ^2.0.0
+ - Packages updated (EF Core 10.0.16, patched transitive packages)
 
 
 
