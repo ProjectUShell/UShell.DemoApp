@@ -53,6 +53,23 @@ digits of the `SubjectId` followed by the 4-character salt shown in brackets in 
 of table `sec.LocalCredentials` (database `UserManagementDbContext`). Example: SubjectId
 `2100649549919072334`, DisplayName `Admin (augq)` -> password `2100augq`.
 
+## Develop the U-Shell frontend against the demo
+
+The demo host serves the released shell bundle (NuGet `UShell.FrontendBundle`). To work on the
+shell and its libraries, run the local shell with the dev server against the running demo:
+
+```powershell
+# 1. demo host (see above) on http://localhost:5300
+# 2. local shell, using the sources of the sibling repositories
+cd UShell.ReactFrontend/ushell-ts
+npm run start:demo        # http://localhost:3000
+```
+
+Expected folder layout: `UShell.ReactFrontend`, `UShell.CommonComponents.JS` and
+`UShell.ModuleBase.JS` next to each other (each with `npm ci` done). The dev server proxies
+portfolio, module descriptions, module UIs/APIs and the OAuth endpoints to the demo, so the
+logon works as in production. Changes in CommonComponents/ModuleBase sources are hot reloaded.
+
 ## How the Depot Management module works
 
 - `DepotManagementModuleProvider` implements `IBackendServiceProvider` and `IFrontendModuleProvider`; UniversalBFF finds it automatically.
