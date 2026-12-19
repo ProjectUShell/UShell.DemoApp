@@ -22,17 +22,21 @@
 
   <ItemGroup>
     <PackageReference Include="ComponentDiscovery" Version="4.12.0" />
+    <!-- FUSE-fx 3.1.1 is NOT used: its SchemaCache reports EF identity keys as dbGeneratedIdentity=false
+         (and maxLength 4000 for int fields), so guifad offers the Id as an editable field -->
     <PackageReference Include="FUSE-fx.EfSupport" Version="3.0.2" />
     <PackageReference Include="FUSE-fx.EntityAnnotations" Version="4.3.0" />
     <PackageReference Include="FUSE-fx.ModelDescription" Version="2.1.0" />
     <PackageReference Include="FUSE-fx.RepositoryContract" Version="3.0.2" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <!-- security: transitive System.Security.Cryptography.Pkcs 9.0.x (via SqlClient) has a known vulnerability -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
     <PackageReference Include="SmartStandards.Logging" Version="3.4.4" />
     <PackageReference Include="UShell.PortfolioDescription" Version="4.1.4" />
     <PackageReference Include="UniversalBFF.ModuleContract" Version="$(UniversalBffVersion)" />

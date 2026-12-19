@@ -38,6 +38,10 @@
          SmartStandards.Logging.Centralized to 3.4.3, while SmartStandards.Logging.AspSupport 3.4.4
          requires exactly 3.4.4 (NU1605 downgrade error) -->
     <PackageReference Include="SmartStandards.Logging.Centralized" Version="3.4.4" />
+    <!-- security: patched versions of vulnerable packages that come in transitively via UniversalBFF 1.1.1 -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.Negotiate" Version="10.0.16" />
+    <PackageReference Include="Microsoft.OpenApi" Version="2.13.1" />
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
