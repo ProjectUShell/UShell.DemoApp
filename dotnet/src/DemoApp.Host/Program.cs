@@ -1,5 +1,6 @@
 using UniversalBFF;
 using UShell.DemoApp.DepotManagement.Persistence;
+using UShell.DemoApp.Todo.Persistence;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
 IConfiguration config = builder.Configuration;
@@ -7,6 +8,10 @@ IConfiguration config = builder.Configuration;
 string depotConnectionString = config.GetConnectionString("DepotManagement");
 if (!string.IsNullOrWhiteSpace(depotConnectionString)) {
   DepotManagementDbContext.ConnectionString = depotConnectionString;
+}
+string todoConnectionString = config.GetConnectionString("Todo");
+if (!string.IsNullOrWhiteSpace(todoConnectionString)) {
+  TodoDbContext.ConnectionString = todoConnectionString;
 }
 
 // same as the (internal) 'BffStartupArgs.CreateDefault': every resolver = null means auto-discovery

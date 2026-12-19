@@ -18,6 +18,7 @@
   <ItemGroup>
     <!-- shared by all demo modules (see the remarks there: belongs into UniversalBFF) -->
     <Compile Include="..\Shared\ModuleJsonLoader.cs" Link="Infrastructure\ModuleJsonLoader.cs" />
+    <Compile Include="..\Shared\PrimaryUiTokenSourceBinder.cs" Link="Infrastructure\PrimaryUiTokenSourceBinder.cs" />
   </ItemGroup>
 
   <ItemGroup>

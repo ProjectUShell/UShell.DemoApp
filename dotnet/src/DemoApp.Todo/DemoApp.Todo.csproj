@@ -1,0 +1,62 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    UniversalBFF module with backend AND an own React frontend bundle (custom widget):
+      backend:  FUSE repository 'TodoItem' + UJMW service 'ITodoService' (EF Core on LocalDB)
+      frontend: js/DemoApp.Todo  ->  dist/module.json + dist/ui/**  ->  embedded here
+    The bundle is built automatically when it is missing (needs Node.js); after changes in the
+    web project run 'npm run build' there (or develop with its dev server, see readme).
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>UShell.DemoApp.Todo</AssemblyName>
+    <RootNamespace>UShell.DemoApp.Todo</RootNamespace>
+    <Version>1.0.0</Version>
+    <WebProjectDir>$(MSBuildProjectDirectory)\..\..\..\js\DemoApp.Todo\</WebProjectDir>
+    <WebDistDir>$(WebProjectDir)dist\</WebDistDir>
+    <EmbeddedNamespace>UShell.DemoApp.Todo.webapp</EmbeddedNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- shared by all demo modules (see the remarks there: belongs into UniversalBFF) -->
+    <Compile Include="..\Shared\ModuleJsonLoader.cs" Link="Infrastructure\ModuleJsonLoader.cs" />
+    <Compile Include="..\Shared\PrimaryUiTokenSourceBinder.cs" Link="Infrastructure\PrimaryUiTokenSourceBinder.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ComponentDiscovery" Version="4.12.0" />
+    <!-- FUSE-fx 3.1.1 is NOT used (see DemoApp.DepotManagement.csproj) -->
+    <PackageReference Include="FUSE-fx.EfSupport" Version="3.0.2" />
+    <PackageReference Include="FUSE-fx.EntityAnnotations" Version="4.3.0" />
+    <PackageReference Include="FUSE-fx.ModelDescription" Version="2.1.0" />
+    <PackageReference Include="FUSE-fx.RepositoryContract" Version="3.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="SmartStandards.Logging" Version="3.4.4" />
+    <!-- security: transitive System.Security.Cryptography.Pkcs 9.0.x (via SqlClient) has a known vulnerability -->
+    <PackageReference Include="System.Security.Cryptography.Pkcs" Version="10.0.16" />
+    <PackageReference Include="UShell.PortfolioDescription" Version="4.1.4" />
+    <PackageReference Include="UniversalBFF.ModuleContract" Version="$(UniversalBffVersion)" />
+  </ItemGroup>
+
+  <Target Name="BuildWebBundleIfMissing" BeforeTargets="BeforeBuild" Condition="!Exists('$(WebDistDir)module.json')">
+    <Message Importance="high" Text="Building the web bundle of the todo module (missing: $(WebDistDir)module.json)" />
+    <Exec Command="npm ci" WorkingDirectory="$(WebProjectDir)" Condition="!Exists('$(WebProjectDir)node_modules')" />
+    <Exec Command="npm run build" WorkingDirectory="$(WebProjectDir)" />
+  </Target>
+
+  <!-- items are added inside a target, so that a bundle built just before is included -->
+  <Target Name="EmbedWebBundle" BeforeTargets="BeforeBuild" AfterTargets="BuildWebBundleIfMissing">
+    <ItemGroup>
+      <_WebBundleUiFile Include="$(WebDistDir)ui\*" Exclude="$(WebDistDir)ui\*.LICENSE.txt" />
+      <EmbeddedResource Include="$(WebDistDir)module.json" LogicalName="$(EmbeddedNamespace).module.json" />
+      <EmbeddedResource Include="@(_WebBundleUiFile)" LogicalName="$(EmbeddedNamespace).ui.%(_WebBundleUiFile.Filename)%(_WebBundleUiFile.Extension)" />
+    </ItemGroup>
+  </Target>
+
+</Project>

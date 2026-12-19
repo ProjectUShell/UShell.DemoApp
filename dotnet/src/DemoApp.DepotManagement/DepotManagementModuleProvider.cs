@@ -46,7 +46,7 @@ namespace UShell.DemoApp.DepotManagement {
       RegisterRepository<InsuranceContract, Guid>(registrar);
       RegisterRepository<InsurancePolicy, int>(registrar);
 
-      registrar.RegisterUjmwServiceEndpoint<ISchemaProvider>(
+      registrar.RegisterUjmwServiceEndpoint<IDepotSchemaProvider>(
         ModuleScopingKey, StoreEndpointAlias, () => new DepotSchemaProvider()
       );
     }
@@ -64,7 +64,7 @@ namespace UShell.DemoApp.DepotManagement {
       );
     }
 
-    private class DepotSchemaProvider : ISchemaProvider {
+    private class DepotSchemaProvider : IDepotSchemaProvider {
       public SchemaRoot GetSchemaRoot() {
         return SchemaCache.GetSchemaRootForContext(typeof(DepotManagementDbContext));
       }

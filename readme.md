@@ -21,15 +21,18 @@ dotnet/
     DemoApp.Host/                  ASP.NET Core host = UniversalBFF, nothing else
       default.portfolio.json       product definition (title, landing workspace, enabled modules)
     DemoApp.DepotManagement/       module "depot": FUSE backend + declarative module.json
+    DemoApp.Todo/                  module "todo": FUSE backend + own UJMW service, embeds the web bundle below
     DemoApp.ComponentsShowcase/    module "showcase": embeds the web bundle below
-    Shared/                        code shared by the demo modules (ModuleJsonLoader)
+    Shared/                        code shared by the demo modules (ModuleJsonLoader, PrimaryUiTokenSourceBinder)
 js/
+  DemoApp.Todo/                    React module bundle of "todo" (custom widget)
   DemoApp.ComponentsShowcase/      React module bundle (module federation): dist/module.json + dist/ui/**
 ```
 
 | Module | Key | Content |
 |---|---|---|
 | Depot Management (this repo) | `depot` | People, addresses, accounts, cash transactions, depots, funds, fund transactions, insurance contracts and policies. EF Core on LocalDB, exposed as FUSE repositories, UI purely declarative with the built-in `guifad` widget. |
+| To-Do (this repo) | `todo` | A module with its **own React widget** ("My Tasks"): reads/writes through the FUSE datasource of the shell, calls its own UJMW service (`ITodoService`: summary, complete all, delete completed), keeps its filter in the use case state and fires a command ("Open as table" -> `guifad` use case on the same entity). EF Core on LocalDB. |
 | Components Showcase (this repo) | `showcase` | All ushell-common-components on four pages (inputs, navigation/layout, overlays/feedback, data/tables incl. guifad on local data). Imports only from the package root and uses the CommonComponents instance of the shell. |
 | User Management (NuGet `UniversalBFF.OobModules.UserManagement`) | `oob-usrmgmt` | Local logon, OAuth facade, users, roles, tenants, sign-in providers. |
 
@@ -51,7 +54,7 @@ dotnet run --project src/DemoApp.Host --launch-profile http
 ```
 
 Open <http://localhost:5300>. On the first start the databases `UserManagementDbContext` and
-`UShellDemo.DepotManagement` are created in LocalDB (visible in SQL Server Management Studio)
+`UShellDemo.DepotManagement` and `UShellDemo.Todo` are created in LocalDB (visible in SQL Server Management Studio)
 and filled with demo data.
 
 **Logon:** `admin@localhost`. The initial password is generated per installation: the first 4
@@ -76,17 +79,18 @@ Expected folder layout: `UShell.ReactFrontend`, `UShell.CommonComponents.JS` and
 portfolio, module descriptions, module UIs/APIs and the OAuth endpoints to the demo, so the
 logon works as in production. Changes in CommonComponents/ModuleBase sources are hot reloaded.
 
-### Developing a module bundle (e.g. the showcase)
+### Developing a module bundle (todo, showcase)
 
 The host serves the bundle embedded in the module assembly (built automatically by the first
-`dotnet build` if `js/DemoApp.ComponentsShowcase/dist` is missing; after changes run
-`npm run build` there and rebuild). For hot reload use the bundle's dev server instead:
+`dotnet build` if `js/<bundle>/dist` is missing; after changes run `npm run build` there and
+rebuild). For hot reload use the bundle's dev server instead (todo: port 3003, showcase: 3002;
+several modules separated by comma):
 
 ```powershell
-cd js/DemoApp.ComponentsShowcase
-npm start                                   # http://localhost:3002
+cd js/DemoApp.Todo
+npm start                                   # http://localhost:3003
 cd UShell.ReactFrontend/ushell-ts
-npx webpack serve --mode development --env bff=http://localhost:5300 --env localLibs --env moduleDev=showcase@http://localhost:3002
+npx webpack serve --mode development --env bff=http://localhost:5300 --env localLibs --env moduleDev=todo@http://localhost:3003
 ```
 
 Type checking of the showcase (`npm run typecheck`) uses the CommonComponents sources of the
@@ -106,10 +110,22 @@ Add an entity: create the class with FUSE annotations, add a `DbSet`, run
 `dotnet ef migrations add <Name> -o Persistence/Migrations` in `src/DemoApp.DepotManagement`,
 register the repository in the provider and optionally add a use case to `module.json`.
 
+## How the To-Do module works (module with own frontend)
+
+- `TodoModuleProvider` registers the FUSE repository `todo/api/v1/store/TodoItem`, the schema and
+  the module service `ITodoService` at `todo/api/v1/todo/{Method}` (UJMW: POST, answer `{ return, fault }`).
+- `module.json` declares the datastore, two workspaces and two use cases on the same entity:
+  `todo.TodoList` with the federated widget (`widgetClass` = `{"scope":"demoTodo","module":"./TodoWidget","url":"ui/remoteEntry.js"}`)
+  and `todo.TodoTable` with `guifad`.
+- `TodoWidget.tsx` is the only place that talks to the `IWidgetHost`:
+  `tryGetDataSource` (CRUD), `tryGetModuleBaseUrl` + `createServiceProxy` (module service),
+  `populateChangedState` (filter survives reloads), `fireEvent` (command). `TodoPage.tsx` gets plain props.
+
 ## Known workarounds (to be solved in the framework)
 
 See the remarks in `Infrastructure/`:
 
 - `ModuleJsonLoader`: JToken normalization and module-relative datastore URLs (same code as in the User Management module).
-- `PrimaryUiTokenSourceBinder`: a module has no official way to bind its datastores to the primary UI logon token (UShell backlog UB-25).
+- `PrimaryUiTokenSourceBinder`: a module has no official way to bind its datastores (and its own services) to the primary UI logon token (UShell backlog UB-25).
+- `IDepotSchemaProvider` / `ITodoSchemaProvider`: UniversalBFF registers UJMW services as singleton per contract type, so two modules with `ISchemaProvider` would both answer with the schema registered last; each module uses its own contract.
 - `DemoApp.Host`: `BffStartupArgs.CreateDefault` is internal, the swagger setup needs the XML docs of all packages in the output directory, and `SmartStandards.Logging.Centralized` must be referenced directly (version pin in the `UniversalBFF.AspHost` 1.1.1 nuspec).

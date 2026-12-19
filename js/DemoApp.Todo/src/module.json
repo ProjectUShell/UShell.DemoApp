@@ -1,0 +1,108 @@
+{
+  "moduleUid": "5517204839921736118",
+  "moduleTitle": "To-Do",
+  "moduleScopingKey": "todo",
+  "datastores": [
+    {
+      "key": "todo.store",
+      "providerClass": "fuse",
+      "providerArguments": {
+        "url": "api/v1/store/",
+        "routePattern": "route"
+      }
+    }
+  ],
+  "commands": [
+    {
+      "uniqueCommandKey": "todo.nav-tasks",
+      "commandType": "activate-workspace",
+      "label": "My Tasks",
+      "iconKey": "fa-check",
+      "menuFolder": "To-Do",
+      "targetWorkspaceKey": "todo.Tasks"
+    },
+    {
+      "uniqueCommandKey": "todo.nav-table",
+      "commandType": "activate-workspace",
+      "label": "All Tasks (table)",
+      "iconKey": "fa-table",
+      "menuFolder": "To-Do",
+      "targetWorkspaceKey": "todo.Table"
+    }
+  ],
+  "workspaces": [
+    {
+      "workspaceKey": "todo.Tasks",
+      "workspaceTitle": "My Tasks",
+      "iconName": "fa-check",
+      "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "todo.Table",
+      "workspaceTitle": "All Tasks",
+      "iconName": "fa-table",
+      "workspaceAppearance": "default"
+    }
+  ],
+  "staticUsecaseAssignments": [
+    {
+      "targetWorkspaceKey": "todo.Tasks",
+      "usecaseKey": "todo.TodoList"
+    },
+    {
+      "targetWorkspaceKey": "todo.Table",
+      "usecaseKey": "todo.TodoTable"
+    }
+  ],
+  "usecases": [
+    {
+      "usecaseKey": "todo.TodoList",
+      "title": "My Tasks",
+      "widgetClass": "{\"scope\":\"demoTodo\",\"module\":\"./TodoWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "entityName": "TodoItem",
+        "filter": "open",
+        "tableCommandKey": "todo.nav-table"
+      }
+    },
+    {
+      "usecaseKey": "todo.TodoTable",
+      "title": "All Tasks",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "TodoItem",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "TodoItem",
+              "displayLabel": "Task",
+              "displayLabelPlural": "Tasks",
+              "tableFields": [
+                "Id",
+                "Title",
+                "Priority",
+                "DueDate",
+                "Done"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "Priority",
+                  "displayLabel": "Priority",
+                  "dropdownStaticEntries": {
+                    "1": "Low",
+                    "2": "Normal",
+                    "3": "High"
+                  }
+                },
+                {
+                  "fieldName": "DueDate",
+                  "displayLabel": "Due"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

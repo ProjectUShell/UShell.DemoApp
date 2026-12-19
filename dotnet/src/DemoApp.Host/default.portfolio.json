@@ -3,6 +3,7 @@
   "landingWorkspaceName": "depot.Customers",
   "moduleDescriptionUrls": [
     "depot",
+    "todo",
     "showcase",
     "oob-usrmgmt"
   ]

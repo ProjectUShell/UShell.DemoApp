@@ -2,7 +2,7 @@ using Composition.InstanceDiscovery;
 using Logging.SmartStandards;
 using UniversalBFF;
 
-namespace UShell.DemoApp.DepotManagement {
+namespace UShell.DemoApp {
 
   /// <summary>
   /// Assigns the token source of the primary UI logon to all datastores of a module description that
@@ -36,6 +36,26 @@ namespace UShell.DemoApp.DepotManagement {
           continue;
         }
         providerArguments["tokenSourceUid"] = tokenSourceId;
+      }
+    }
+
+    /// <summary>
+    /// Puts the token source id into the UnitOfWork defaults of the given use cases (key 'tokenSourceUid'),
+    /// for widgets that call module services (UJMW) themselves via 'widgetHost.createServiceProxy'.
+    /// </summary>
+    /// <remarks>
+    /// WORKAROUND: 'IWidgetHost.getServiceByName' is not implemented by the shell yet, so a widget has
+    /// no other way to learn which token its service calls need.
+    /// </remarks>
+    public static void BindUsecases(ModuleDescription moduleDesc, params string[] usecaseKeys) {
+      string tokenSourceId = TryResolvePrimaryUiTokenSourceId();
+      if (tokenSourceId == null) {
+        return;
+      }
+      foreach (UsecaseDescription usecase in moduleDesc.Usecases ?? Enumerable.Empty<UsecaseDescription>()) {
+        if (usecaseKeys.Contains(usecase.UsecaseKey) && usecase.UnitOfWorkDefaults != null) {
+          usecase.UnitOfWorkDefaults["tokenSourceUid"] = tokenSourceId;
+        }
       }
     }
 
