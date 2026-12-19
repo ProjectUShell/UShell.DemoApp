@@ -4,6 +4,7 @@ import InputsPage from '../pages/InputsPage'
 import NavigationPage from '../pages/NavigationPage'
 import OverlaysPage from '../pages/OverlaysPage'
 import DataPage from '../pages/DataPage'
+import ThemePage from '../pages/ThemePage'
 import '../showcase.css'
 
 const pages: { [key: string]: React.FC } = {
@@ -11,6 +12,7 @@ const pages: { [key: string]: React.FC } = {
   navigation: NavigationPage,
   overlays: OverlaysPage,
   data: DataPage,
+  theme: ThemePage,
 }
 
 /**
