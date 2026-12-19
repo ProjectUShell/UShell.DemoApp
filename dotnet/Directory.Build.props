@@ -1,24 +1,15 @@
 <Project>
 
-  <!--
-    The demo consumes UniversalBFF from source (only 'UniversalBFF.ModuleContract' is published on NuGet,
-    the ASP.NET Core host layer is not). By default a sibling clone of 'KornSW/UniversalBFF' is expected:
-
-      <workspace>\UShell.DemoApp     (this repo)
-      <workspace>\UniversalBFF       (git clone https://github.com/KornSW/UniversalBFF.git)
-
-    Override with:  dotnet build -p:UniversalBffRoot=D:\somewhere\UniversalBFF\
-  -->
-  <PropertyGroup>
-    <UniversalBffRoot Condition="'$(UniversalBffRoot)' == ''">$(MSBuildThisFileDirectory)..\..\UniversalBFF\</UniversalBffRoot>
-    <UniversalBffSrc>$(UniversalBffRoot)dotnet\src\</UniversalBffSrc>
-  </PropertyGroup>
-
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
     <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!-- one place for the UniversalBFF package version (NuGet: UniversalBFF.*) -->
+    <UniversalBffVersion>1.1.1</UniversalBffVersion>
   </PropertyGroup>
 
 </Project>

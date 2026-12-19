@@ -30,12 +30,7 @@
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
     <PackageReference Include="SmartStandards.Logging" Version="3.4.4" />
     <PackageReference Include="UShell.PortfolioDescription" Version="4.1.4" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <!-- the published NuGet 'UniversalBFF.ModuleContract' would be the normal choice for a module;
-         the demo references the source, because the host layer has to come from source anyway -->
-    <ProjectReference Include="$(UniversalBffSrc)UniversalBFF.ModuleContract.net10.0\UniversalBFF.ModuleContract.net10.0.csproj" />
+    <PackageReference Include="UniversalBFF.ModuleContract" Version="$(UniversalBffVersion)" />
   </ItemGroup>
 
 </Project>

@@ -30,10 +30,17 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- UniversalBFF (from source, see Directory.Build.props) -->
-    <ProjectReference Include="$(UniversalBffSrc)UniversalBFF.AspNetCore.net10.0\UniversalBFF.AspNetCore.net10.0.csproj" />
+    <!-- UniversalBFF host layer (UniversalBFF.dll + UniversalBFF.AspNetCore.dll) -->
+    <PackageReference Include="UniversalBFF.AspHost" Version="$(UniversalBffVersion)" />
     <!-- out-of-box module of UniversalBFF: local logon, users, roles, tenants, OAuth -->
-    <ProjectReference Include="$(UniversalBffSrc)UniversalBFF.OobModules.UserManagement\UniversalBFF.OobModules.UserManagement.csproj" />
+    <PackageReference Include="UniversalBFF.OobModules.UserManagement" Version="$(UniversalBffVersion)" />
+    <!-- WORKAROUND: the net10.0 group of the UniversalBFF.AspHost 1.1.1 nuspec pins
+         SmartStandards.Logging.Centralized to 3.4.3, while SmartStandards.Logging.AspSupport 3.4.4
+         requires exactly 3.4.4 (NU1605 downgrade error) -->
+    <PackageReference Include="SmartStandards.Logging.Centralized" Version="3.4.4" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- demo modules -->
     <ProjectReference Include="..\DemoApp.DepotManagement\DemoApp.DepotManagement.csproj" />
   </ItemGroup>

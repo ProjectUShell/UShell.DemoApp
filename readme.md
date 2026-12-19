@@ -1,8 +1,8 @@
 # U-Shell Demo App
 
 A runnable reference application for the U-Shell framework, built **only** from the regular
-building blocks: [UniversalBFF](https://github.com/KornSW/UniversalBFF) as host, UniversalBFF
-modules, FUSE-fx repositories and the U-Shell React frontend. The demo itself contains no
+building blocks: [UniversalBFF](https://github.com/KornSW/UniversalBFF) as host (NuGet
+`UniversalBFF.AspHost`), UniversalBFF modules, FUSE-fx repositories and the U-Shell React frontend. The demo itself contains no
 portfolio code, no controllers and no hand-written frontend for CRUD.
 
 It serves two purposes:
@@ -15,7 +15,7 @@ It serves two purposes:
 ```text
 dotnet/
   UShell.DemoApp.slnx
-  Directory.Build.props            location of the UniversalBFF source (UniversalBffRoot)
+  Directory.Build.props            target framework, UniversalBFF package version
   dotnet-tools.json                local tools (dotnet-ef)
   src/
     DemoApp.Host/                  ASP.NET Core host = UniversalBFF, nothing else
@@ -26,30 +26,20 @@ dotnet/
 | Module | Key | Content |
 |---|---|---|
 | Depot Management (this repo) | `depot` | People, addresses, accounts, cash transactions, depots, funds, fund transactions, insurance contracts and policies. EF Core on LocalDB, exposed as FUSE repositories, UI purely declarative with the built-in `guifad` widget. |
-| User Management (UniversalBFF out-of-box) | `oob-usrmgmt` | Local logon, OAuth facade, users, roles, tenants, sign-in providers. |
+| User Management (NuGet `UniversalBFF.OobModules.UserManagement`) | `oob-usrmgmt` | Local logon, OAuth facade, users, roles, tenants, sign-in providers. |
 
 ## Prerequisites
 
-- .NET SDK that can build `net10.0`, Node.js (for the User Management frontend)
+- .NET SDK that can build `net10.0`
 - SQL Server LocalDB (`(localdb)\MSSQLLocalDB`), part of Visual Studio
-- A clone of UniversalBFF next to this repository:
 
-```text
-<workspace>/UShell.DemoApp
-<workspace>/UniversalBFF        git clone https://github.com/KornSW/UniversalBFF.git
-```
-
-(Other location: `dotnet build -p:UniversalBffRoot=D:\path\to\UniversalBFF\`.)
+All UniversalBFF parts come from NuGet (`UniversalBFF.AspHost`, `UniversalBFF.ModuleContract`,
+`UniversalBFF.OobModules.UserManagement`); the version is set once in `Directory.Build.props`.
 
 ## Run
 
 ```powershell
-# once (and after changes to the User Management frontend): build its web bundle
-cd <workspace>/UniversalBFF/js/UniversalBFF.OobModules.UserManagement
-npm ci; npm run build
-
-# build and start the demo
-cd <workspace>/UShell.DemoApp/dotnet
+cd UShell.DemoApp/dotnet
 dotnet build
 dotnet run --project src/DemoApp.Host --launch-profile http
 ```
@@ -83,4 +73,4 @@ See the remarks in `Infrastructure/`:
 
 - `ModuleJsonLoader`: JToken normalization and module-relative datastore URLs (same code as in the User Management module).
 - `PrimaryUiTokenSourceBinder`: a module has no official way to bind its datastores to the primary UI logon token (UShell backlog UB-25).
-- `DemoApp.Host`: `BffStartupArgs.CreateDefault` is internal, and the swagger setup needs the XML docs of all packages in the output directory.
+- `DemoApp.Host`: `BffStartupArgs.CreateDefault` is internal, the swagger setup needs the XML docs of all packages in the output directory, and `SmartStandards.Logging.Centralized` must be referenced directly (version pin in the `UniversalBFF.AspHost` 1.1.1 nuspec).
