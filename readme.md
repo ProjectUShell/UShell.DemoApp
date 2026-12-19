@@ -21,17 +21,23 @@ dotnet/
     DemoApp.Host/                  ASP.NET Core host = UniversalBFF, nothing else
       default.portfolio.json       product definition (title, landing workspace, enabled modules)
     DemoApp.DepotManagement/       module "depot": FUSE backend + declarative module.json
+    DemoApp.ComponentsShowcase/    module "showcase": embeds the web bundle below
+    Shared/                        code shared by the demo modules (ModuleJsonLoader)
+js/
+  DemoApp.ComponentsShowcase/      React module bundle (module federation): dist/module.json + dist/ui/**
 ```
 
 | Module | Key | Content |
 |---|---|---|
 | Depot Management (this repo) | `depot` | People, addresses, accounts, cash transactions, depots, funds, fund transactions, insurance contracts and policies. EF Core on LocalDB, exposed as FUSE repositories, UI purely declarative with the built-in `guifad` widget. |
+| Components Showcase (this repo) | `showcase` | All ushell-common-components on four pages (inputs, navigation/layout, overlays/feedback, data/tables incl. guifad on local data). Imports only from the package root and uses the CommonComponents instance of the shell. |
 | User Management (NuGet `UniversalBFF.OobModules.UserManagement`) | `oob-usrmgmt` | Local logon, OAuth facade, users, roles, tenants, sign-in providers. |
 
 ## Prerequisites
 
 - .NET SDK that can build `net10.0`
 - SQL Server LocalDB (`(localdb)\MSSQLLocalDB`), part of Visual Studio
+- Node.js (for the web bundle of the components showcase)
 
 All UniversalBFF parts come from NuGet (`UniversalBFF.AspHost`, `UniversalBFF.ModuleContract`,
 `UniversalBFF.OobModules.UserManagement`); the version is set once in `Directory.Build.props`.
@@ -69,6 +75,22 @@ Expected folder layout: `UShell.ReactFrontend`, `UShell.CommonComponents.JS` and
 `UShell.ModuleBase.JS` next to each other (each with `npm ci` done). The dev server proxies
 portfolio, module descriptions, module UIs/APIs and the OAuth endpoints to the demo, so the
 logon works as in production. Changes in CommonComponents/ModuleBase sources are hot reloaded.
+
+### Developing a module bundle (e.g. the showcase)
+
+The host serves the bundle embedded in the module assembly (built automatically by the first
+`dotnet build` if `js/DemoApp.ComponentsShowcase/dist` is missing; after changes run
+`npm run build` there and rebuild). For hot reload use the bundle's dev server instead:
+
+```powershell
+cd js/DemoApp.ComponentsShowcase
+npm start                                   # http://localhost:3002
+cd UShell.ReactFrontend/ushell-ts
+npx webpack serve --mode development --env bff=http://localhost:5300 --env localLibs --env moduleDev=showcase@http://localhost:3002
+```
+
+Type checking of the showcase (`npm run typecheck`) uses the CommonComponents sources of the
+sibling repository (tsconfig `paths`), so it always matches what the shell runs with.
 
 ## How the Depot Management module works
 

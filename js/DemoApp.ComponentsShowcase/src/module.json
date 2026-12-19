@@ -1,0 +1,118 @@
+{
+  "moduleUid": "7302841659230417721",
+  "moduleTitle": "Components Showcase",
+  "moduleScopingKey": "showcase",
+  "datastores": [],
+  "commands": [
+    {
+      "uniqueCommandKey": "showcase.nav-inputs",
+      "commandType": "activate-workspace",
+      "label": "Inputs & Selection",
+      "iconKey": "fa-keyboard",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Inputs"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-navigation",
+      "commandType": "activate-workspace",
+      "label": "Navigation & Layout",
+      "iconKey": "fa-sitemap",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Navigation"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-overlays",
+      "commandType": "activate-workspace",
+      "label": "Overlays & Feedback",
+      "iconKey": "fa-comment",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Overlays"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-data",
+      "commandType": "activate-workspace",
+      "label": "Data & Tables",
+      "iconKey": "fa-table",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Data"
+    }
+  ],
+  "workspaces": [
+    {
+      "workspaceKey": "showcase.Inputs",
+      "workspaceTitle": "Inputs & Selection",
+      "iconName": "fa-keyboard",
+      "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Navigation",
+      "workspaceTitle": "Navigation & Layout",
+      "iconName": "fa-sitemap",
+      "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Overlays",
+      "workspaceTitle": "Overlays & Feedback",
+      "iconName": "fa-comment",
+      "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Data",
+      "workspaceTitle": "Data & Tables",
+      "iconName": "fa-table",
+      "workspaceAppearance": "default"
+    }
+  ],
+  "staticUsecaseAssignments": [
+    {
+      "targetWorkspaceKey": "showcase.Inputs",
+      "usecaseKey": "showcase.InputsPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Navigation",
+      "usecaseKey": "showcase.NavigationPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Overlays",
+      "usecaseKey": "showcase.OverlaysPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Data",
+      "usecaseKey": "showcase.DataPage"
+    }
+  ],
+  "usecases": [
+    {
+      "usecaseKey": "showcase.InputsPage",
+      "title": "Inputs & Selection",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "inputs"
+      }
+    },
+    {
+      "usecaseKey": "showcase.NavigationPage",
+      "title": "Navigation & Layout",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "navigation"
+      }
+    },
+    {
+      "usecaseKey": "showcase.OverlaysPage",
+      "title": "Overlays & Feedback",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "overlays"
+      }
+    },
+    {
+      "usecaseKey": "showcase.DataPage",
+      "title": "Data & Tables",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "data"
+      }
+    }
+  ]
+}

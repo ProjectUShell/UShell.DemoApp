@@ -1,0 +1,169 @@
+import React, { useState } from 'react'
+import {
+  TabControl,
+  TabItem,
+  Accordion,
+  AccordionMenu,
+  Menu1,
+  MenuItem,
+  TreeView,
+  TreeNode,
+  MultiPanelLayout,
+  KanbanBoard,
+} from 'ushell-common-components'
+import Section, { Example, ValueView } from '../components/Section'
+
+function node(id: string, name: string, children: TreeNode[] = []): TreeNode {
+  return {
+    id,
+    name,
+    type: children.length > 0 ? 'folder' : 'file',
+    children,
+    render: () => <span>{name}</span>,
+  }
+}
+
+const orgTree: TreeNode[] = [
+  node('hq', 'Head Office', [
+    node('fin', 'Finance', [node('acc', 'Accounting'), node('ctl', 'Controlling'), node('tax', 'Tax')]),
+    node('hr', 'Human Resources', [node('pay', 'Payroll'), node('rec', 'Recruiting')]),
+    node('it', 'IT'),
+  ]),
+  node('br', 'Branches', [node('muc', 'Munich'), node('ham', 'Hamburg')]),
+]
+
+function menuItem(id: string, label: string, type: MenuItem['type'], children: MenuItem[] = []): MenuItem {
+  return { id, label, type, children, selectable: type == 'Command' }
+}
+
+const NavigationPage: React.FC = () => {
+  const [selection, setSelection] = useState<{ [key: string]: any }>({})
+  const select = (key: string) => (v: any) => setSelection((old) => ({ ...old, [key]: v }))
+
+  const [cards, setCards] = useState<any[]>([
+    { id: 1, title: 'Check payroll run 11/2026', status: 'todo', priority: 1, tasks: [] },
+    { id: 2, title: 'Year-end tax report', status: 'in-progress', priority: 2, tasks: [] },
+    { id: 3, title: 'Onboard new branch', status: 'in-progress', priority: 3, tasks: [] },
+    { id: 4, title: 'Close Q3 books', status: 'done', priority: 1, tasks: [] },
+  ])
+
+  const tabs: TabItem[] = [
+    { id: 'general', tag: null, title: 'General', canClose: false, renderMethod: () => <div className='p-3'>General data of the contract</div> },
+    { id: 'parties', tag: null, title: 'Parties', canClose: false, renderMethod: () => <div className='p-3'>Policy holder, insured persons, beneficiaries</div> },
+    { id: 'history', tag: null, title: 'History', canClose: true, renderMethod: () => <div className='p-3'>Changes over time</div> },
+  ]
+
+  return (
+    <>
+      <h1 className='m-0 text-xl font-semibold'>Navigation &amp; Layout</h1>
+
+      <Section title='TabControl' components={['TabControl', 'TabItem']}>
+        <div className='h-32'>
+          <TabControl
+            tabItems={tabs}
+            initialActiveTabIndex={0}
+            onTabChange={(t) => select('tab')(t.id)}
+            onTabClose={(t) => select('closedTab')(t.id)}
+          />
+        </div>
+      </Section>
+
+      <Section title='Accordion & AccordionMenu' components={['Accordion', 'AccordionMenu']}>
+        <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+          <Example label='Accordion'>
+            <Accordion
+              items={[
+                { id: 'a', label: 'Personal data', content: <div className='p-2'>Name, birthday, nationality</div> },
+                { id: 'b', label: 'Bank accounts', content: <div className='p-2'>IBAN, currency, opened on</div> },
+                { id: 'c', label: 'Contracts', content: <div className='p-2'>Insurance and investment contracts</div> },
+              ]}
+              onItemToggled={(id, open) => select('accordion')({ id, open })}
+            />
+          </Example>
+          <Example label='AccordionMenu'>
+            <AccordionMenu
+              initialSelectedItemKey='payroll'
+              groups={{
+                HR: {
+                  items: [
+                    { key: 'employees', label: 'Employees', command: () => select('accordionMenu')('employees') },
+                    { key: 'payroll', label: 'Payroll', command: () => select('accordionMenu')('payroll') },
+                  ],
+                },
+                Finance: {
+                  items: [
+                    { key: 'invoices', label: 'Invoices', command: () => select('accordionMenu')('invoices') },
+                    { key: 'ledger', label: 'General ledger', command: () => select('accordionMenu')('ledger') },
+                  ],
+                },
+              }}
+            />
+          </Example>
+        </div>
+      </Section>
+
+      <Section title='Menu' components={['Menu1', 'MenuItem']}>
+        <div className='grid grid-cols-1 gap-4 md:grid-cols-2'>
+          <Example label='Horizontal'>
+            <Menu1
+              direction='Horizontal'
+              menuItems={[
+                menuItem('file', 'File', 'Folder', [
+                  { ...menuItem('new', 'New', 'Command'), command: () => select('menu')('new') },
+                  { ...menuItem('open', 'Open', 'Command'), command: () => select('menu')('open') },
+                ]),
+                { ...menuItem('help', 'Help', 'Command'), command: () => select('menu')('help') },
+              ]}
+            />
+          </Example>
+          <Example label='Vertical'>
+            <Menu1
+              direction='Vertical'
+              menuItems={[
+                menuItem('reports', 'Reports', 'Group', [
+                  { ...menuItem('monthly', 'Monthly report', 'Command'), command: () => select('menu')('monthly') },
+                  { ...menuItem('yearly', 'Yearly report', 'Command'), command: () => select('menu')('yearly') },
+                ]),
+              ]}
+            />
+          </Example>
+        </div>
+      </Section>
+
+      <Section title='TreeView' components={['TreeView', 'TreeNode']}>
+        <TreeView nodes={orgTree} onNodeSelected={(n) => select('tree')(n.name)} />
+      </Section>
+
+      <Section
+        title='MultiPanelLayout'
+        components={['MultiPanelLayout']}
+        description='Main area with collapsible and resizable side panels - the layout of master-detail screens.'
+      >
+        <div className='h-64 border border-gray-300 dark:border-gray-600'>
+          <MultiPanelLayout
+            initialLeftPanelContent={<div className='p-2'>Navigation / filters</div>}
+            mainContent={<div className='p-2'>Main content</div>}
+            initialRightPanelContent={<div className='p-2'>Details / properties</div>}
+          />
+        </div>
+      </Section>
+
+      <Section title='KanbanBoard' components={['KanbanBoard']}>
+        <div className='h-80'>
+          <KanbanBoard
+            cards={cards}
+            columnField='status'
+            columnValues={['todo', 'in-progress', 'done']}
+            titleField='title'
+            priorityField='priority'
+            updateCard={(card) => setCards((old) => old.map((c) => (c.id === card.id ? card : c)))}
+          />
+        </div>
+      </Section>
+
+      <ValueView value={selection} />
+    </>
+  )
+}
+
+export default NavigationPage

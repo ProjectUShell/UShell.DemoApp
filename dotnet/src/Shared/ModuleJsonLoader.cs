@@ -1,7 +1,7 @@
 using Newtonsoft.Json.Linq;
 using System.Reflection;
 
-namespace UShell.DemoApp.DepotManagement {
+namespace UShell.DemoApp {
 
   /// <summary>
   /// Loads the embedded 'module.json' and prepares it for being served by UniversalBFF.

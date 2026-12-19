@@ -43,6 +43,7 @@
   <ItemGroup>
     <!-- demo modules -->
     <ProjectReference Include="..\DemoApp.DepotManagement\DemoApp.DepotManagement.csproj" />
+    <ProjectReference Include="..\DemoApp.ComponentsShowcase\DemoApp.ComponentsShowcase.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,0 +1,32 @@
+import React from 'react'
+import { IWidget } from 'ushell-modulebase'
+import InputsPage from '../pages/InputsPage'
+import NavigationPage from '../pages/NavigationPage'
+import OverlaysPage from '../pages/OverlaysPage'
+import DataPage from '../pages/DataPage'
+import '../showcase.css'
+
+const pages: { [key: string]: React.FC } = {
+  inputs: InputsPage,
+  navigation: NavigationPage,
+  overlays: OverlaysPage,
+  data: DataPage,
+}
+
+/**
+ * Module entry component (exposed as './ShowcaseWidget').
+ * Which page is shown comes from the UnitOfWork of the use case ('page'), declared in module.json.
+ */
+const ShowcaseWidget: React.FC<{ inputData: IWidget }> = ({ inputData }) => {
+  const pageKey: string = inputData?.state?.unitOfWork?.page ?? 'inputs'
+  const Page: React.FC | undefined = pages[pageKey]
+  return (
+    <div className='h-full w-full overflow-auto'>
+      <div className='mx-auto flex max-w-5xl flex-col gap-4 p-4'>
+        {Page ? <Page /> : <div>Unknown showcase page '{pageKey}'.</div>}
+      </div>
+    </div>
+  )
+}
+
+export default ShowcaseWidget

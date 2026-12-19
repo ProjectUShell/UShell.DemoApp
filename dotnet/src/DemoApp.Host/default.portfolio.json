@@ -1,8 +1,9 @@
 {
-  "applicationTitle": "Depot Management",
+  "applicationTitle": "U-Shell Demo",
   "landingWorkspaceName": "depot.Customers",
   "moduleDescriptionUrls": [
     "depot",
+    "showcase",
     "oob-usrmgmt"
   ]
 }
