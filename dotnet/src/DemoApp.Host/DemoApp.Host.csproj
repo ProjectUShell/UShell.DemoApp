@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!--
+    The demo host is nothing but UniversalBFF: it contains no controllers, no portfolio code and
+    no module registration. Every assembly that implements 'IFrontendModuleProvider' /
+    'IBackendServiceProvider' and ends up in the output directory is discovered automatically.
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>UShell.DemoApp.Host</AssemblyName>
+    <RootNamespace>UShell.DemoApp.Host</RootNamespace>
+    <Version>1.0.0</Version>
+    <!-- module assemblies (and their dependencies) must be copied to the output for discovery -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <!-- the SmartStandards swagger setup of UniversalBFF includes the XML docs of the referenced
+       packages and fails if they are missing in the output dir (same target as in UniversalBFF.AspHost) -->
+  <Target Name="_ResolveCopyLocalNuGetPkgXmls" AfterTargets="ResolveReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Include="@(ReferenceCopyLocalPaths->'%(RootDir)%(Directory)%(Filename).xml')" Condition="'%(ReferenceCopyLocalPaths.NuGetPackageId)'!='' and Exists('%(RootDir)%(Directory)%(Filename).xml')" />
+    </ItemGroup>
+  </Target>
+
+  <ItemGroup>
+    <!-- product definitions (FileBasedProductDefinitionProvider reads '*.portfolio.json' from the output dir) -->
+    <None Update="*.portfolio.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UniversalBFF (from source, see Directory.Build.props) -->
+    <ProjectReference Include="$(UniversalBffSrc)UniversalBFF.AspNetCore.net10.0\UniversalBFF.AspNetCore.net10.0.csproj" />
+    <!-- out-of-box module of UniversalBFF: local logon, users, roles, tenants, OAuth -->
+    <ProjectReference Include="$(UniversalBffSrc)UniversalBFF.OobModules.UserManagement\UniversalBFF.OobModules.UserManagement.csproj" />
+    <!-- demo modules -->
+    <ProjectReference Include="..\DemoApp.DepotManagement\DemoApp.DepotManagement.csproj" />
+  </ItemGroup>
+
+</Project>

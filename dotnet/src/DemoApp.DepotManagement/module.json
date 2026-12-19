@@ -1,0 +1,238 @@
+{
+  "moduleUid": "4F2B9C61-7D0A-4E58-9B3C-1A6E2D8F0C11",
+  "moduleTitle": "Depot Management",
+  "moduleScopingKey": "depot",
+
+  "datastores": [
+    {
+      "key": "depot.store",
+      "providerClass": "fuse",
+      "providerArguments": {
+        "url": "api/v1/store/",
+        "routePattern": "route"
+      }
+    }
+  ],
+
+  "commands": [
+    {
+      "uniqueCommandKey": "depot.nav-customers",
+      "commandType": "activate-workspace",
+      "label": "Customers",
+      "iconKey": "fa-users",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Customers"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-banking",
+      "commandType": "activate-workspace",
+      "label": "Accounts & Transactions",
+      "iconKey": "fa-building-columns",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Banking"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-investments",
+      "commandType": "activate-workspace",
+      "label": "Depots & Funds",
+      "iconKey": "fa-chart-line",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Investments"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-insurance",
+      "commandType": "activate-workspace",
+      "label": "Insurance",
+      "iconKey": "fa-shield-halved",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Insurance"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-masterdata",
+      "commandType": "activate-workspace",
+      "label": "Master Data",
+      "iconKey": "fa-database",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.MasterData"
+    }
+  ],
+
+  "workspaces": [
+    { "workspaceKey": "depot.Customers", "workspaceTitle": "Customers", "iconName": "fa-users", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Banking", "workspaceTitle": "Accounts & Transactions", "iconName": "fa-building-columns", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Investments", "workspaceTitle": "Depots & Funds", "iconName": "fa-chart-line", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Insurance", "workspaceTitle": "Insurance", "iconName": "fa-shield-halved", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.MasterData", "workspaceTitle": "Master Data", "iconName": "fa-database", "workspaceAppearance": "default" }
+  ],
+
+  "staticUsecaseAssignments": [
+    { "targetWorkspaceKey": "depot.Customers", "usecaseKey": "depot.People" },
+    { "targetWorkspaceKey": "depot.Banking", "usecaseKey": "depot.Accounts" },
+    { "targetWorkspaceKey": "depot.Investments", "usecaseKey": "depot.Depots" },
+    { "targetWorkspaceKey": "depot.Investments", "usecaseKey": "depot.Funds" },
+    { "targetWorkspaceKey": "depot.Insurance", "usecaseKey": "depot.InsuranceContracts" },
+    { "targetWorkspaceKey": "depot.MasterData", "usecaseKey": "depot.Nations" }
+  ],
+
+  "usecases": [
+    {
+      "usecaseKey": "depot.People",
+      "title": "People",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "Person",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Person",
+              "displayLabel": "Person",
+              "displayLabelPlural": "People",
+              "identityLabelPattern": "{FirstName} {LastName}",
+              "isBlEntrypoint": true,
+              "tableFields": ["LastName", "FirstName", "DateOfBirth", "Email", "PhoneNumber"],
+              "fieldLayouts": [
+                { "fieldName": "FirstName", "displayLabel": "First Name" },
+                { "fieldName": "LastName", "displayLabel": "Last Name" },
+                { "fieldName": "DateOfBirth", "displayLabel": "Date of Birth" },
+                { "fieldName": "Email", "displayLabel": "E-Mail" },
+                { "fieldName": "PhoneNumber", "displayLabel": "Phone" },
+                { "fieldName": "NationalityId", "displayLabel": "Nationality" }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.Accounts",
+      "title": "Accounts",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "Account",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Account",
+              "displayLabel": "Account",
+              "displayLabelPlural": "Accounts",
+              "identityLabelPattern": "{Iban}",
+              "isBlEntrypoint": true,
+              "tableFields": ["Iban", "Currency", "OpenedOn", "PersonId"],
+              "fieldLayouts": [
+                { "fieldName": "Iban", "displayLabel": "IBAN" },
+                { "fieldName": "OpenedOn", "displayLabel": "Opened On" },
+                { "fieldName": "PersonId", "displayLabel": "Owner" }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.Depots",
+      "title": "Depots",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "Depot",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Depot",
+              "displayLabel": "Depot",
+              "displayLabelPlural": "Depots",
+              "identityLabelPattern": "{DepotNumber}",
+              "isBlEntrypoint": true,
+              "tableFields": ["DepotNumber", "OpenedOn", "PersonId"],
+              "fieldLayouts": [
+                { "fieldName": "DepotNumber", "displayLabel": "Depot Number" },
+                { "fieldName": "OpenedOn", "displayLabel": "Opened On" },
+                { "fieldName": "PersonId", "displayLabel": "Owner" }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.Funds",
+      "title": "Funds",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "Fund",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Fund",
+              "displayLabel": "Fund",
+              "displayLabelPlural": "Funds",
+              "identityLabelPattern": "{Name}",
+              "isBlEntrypoint": true,
+              "fieldLayouts": [
+                { "fieldName": "Isin", "displayLabel": "ISIN" }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.InsuranceContracts",
+      "title": "Insurance Contracts",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "InsuranceContract",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "InsuranceContract",
+              "displayLabel": "Insurance Contract",
+              "displayLabelPlural": "Insurance Contracts",
+              "identityLabelPattern": "{ContractNumber}",
+              "isBlEntrypoint": true,
+              "tableFields": ["ContractNumber", "Product", "StartDate", "PersonId"],
+              "fieldLayouts": [
+                { "fieldName": "ContractNumber", "displayLabel": "Contract Number" },
+                { "fieldName": "StartDate", "displayLabel": "Start Date" },
+                { "fieldName": "PersonId", "displayLabel": "Policyholder" }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.Nations",
+      "title": "Nations",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "Nation",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Nation",
+              "displayLabel": "Nation",
+              "displayLabelPlural": "Nations",
+              "identityLabelPattern": "{Name}",
+              "isBlEntrypoint": true,
+              "fieldLayouts": [
+                { "fieldName": "IsoCode", "displayLabel": "ISO Code" }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

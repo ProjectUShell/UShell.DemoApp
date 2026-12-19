@@ -1,0 +1,34 @@
+using UniversalBFF;
+using UShell.DemoApp.DepotManagement.Persistence;
+
+WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
+IConfiguration config = builder.Configuration;
+
+string depotConnectionString = config.GetConnectionString("DepotManagement");
+if (!string.IsNullOrWhiteSpace(depotConnectionString)) {
+  DepotManagementDbContext.ConnectionString = depotConnectionString;
+}
+
+// same as the (internal) 'BffStartupArgs.CreateDefault': every resolver = null means auto-discovery
+// (the parameterless constructor initializes them with dummies, which would disable discovery!)
+BffStartupArgs bffArgs = new BffStartupArgs {
+  BaseUrl = config.GetValue<string>("BaseUrl") ?? "/",
+  PluginDir = config.GetValue<string>("PluginDir"),
+  HtmlPageTitle = config.GetValue<string>("HtmlPageTitle") ?? "U-Shell Demo",
+  PortfolioSecurityProviderResolver = null,
+  TenancyProviderResolver = null,
+  ProductDefinitionProviderResolver = null,
+  FrontendRemoteModuleUrlsResolver = null,
+  FrontendModuleProvidersResolver = null,
+  BackendServiceProvidersResolver = null
+};
+
+UniversalBFF.Program.ConfigureServices(builder.Services, config, bffArgs);
+
+WebApplication app = builder.Build();
+
+app.UseDefaultFiles();
+
+UniversalBFF.Program.RunApplication(app, config, app.Services, app.Environment, app.Lifetime);
+
+app.Run();

@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    A UniversalBFF module = one class library, discovered by the BFF at startup.
+    It contains backend (FUSE repositories via UJMW) and the module description ('module.json').
+  -->
+
+  <PropertyGroup>
+    <AssemblyName>UShell.DemoApp.DepotManagement</AssemblyName>
+    <RootNamespace>UShell.DemoApp.DepotManagement</RootNamespace>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="module.json" LogicalName="UShell.DemoApp.DepotManagement.module.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ComponentDiscovery" Version="4.12.0" />
+    <PackageReference Include="FUSE-fx.EfSupport" Version="3.0.2" />
+    <PackageReference Include="FUSE-fx.EntityAnnotations" Version="4.3.0" />
+    <PackageReference Include="FUSE-fx.ModelDescription" Version="2.1.0" />
+    <PackageReference Include="FUSE-fx.RepositoryContract" Version="3.0.2" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.9" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.9">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <PackageReference Include="SmartStandards.Logging" Version="3.4.4" />
+    <PackageReference Include="UShell.PortfolioDescription" Version="4.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- the published NuGet 'UniversalBFF.ModuleContract' would be the normal choice for a module;
+         the demo references the source, because the host layer has to come from source anyway -->
+    <ProjectReference Include="$(UniversalBffSrc)UniversalBFF.ModuleContract.net10.0\UniversalBFF.ModuleContract.net10.0.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,8 @@
+<Solution>
+  <Project Path="../../UniversalBFF/dotnet/src/UniversalBFF.AspNetCore.net10.0/UniversalBFF.AspNetCore.net10.0.csproj" />
+  <Project Path="../../UniversalBFF/dotnet/src/UniversalBFF.ModuleContract.net10.0/UniversalBFF.ModuleContract.net10.0.csproj" />
+  <Project Path="../../UniversalBFF/dotnet/src/UniversalBFF.net10.0/UniversalBFF.net10.0.csproj" />
+  <Project Path="../../UniversalBFF/dotnet/src/UniversalBFF.OobModules.UserManagement/UniversalBFF.OobModules.UserManagement.csproj" />
+  <Project Path="src/DemoApp.DepotManagement/DemoApp.DepotManagement.csproj" />
+  <Project Path="src/DemoApp.Host/DemoApp.Host.csproj" />
+</Solution>
