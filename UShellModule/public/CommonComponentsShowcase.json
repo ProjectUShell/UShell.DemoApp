@@ -1,0 +1,55 @@
+{
+  "moduleUid": "1B6CB9E8-4D5C-8481-4990-DA95321A818A",
+  "moduleTitle": "Common Components Showcase",
+  "moduleScopingKey": "ccs-",
+  "dataSchema": {
+    "Entities": [],
+    "Relations": []
+  },
+  "dataSources": [],
+  "displayModels": [],
+  "workspaces": [
+    {
+      "workspaceKey": "Dropdown",
+      "iconName": "test-icon",
+      "isSidebar": false
+    },
+    {
+      "workspaceKey": "DropdownButton",
+      "iconName": "test-icon",
+      "isSidebar": false
+    }
+  ],
+  "usecases": [
+    {
+      "usecaseKey": "DropdownDemo",
+      "title": "Dropdown",
+      "widgetClass": "{\"scope\": \"ushell_demo_app\", \"module\": \"./DropdownDemo\", \"url\": \"http://localhost:3001/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {}
+    },    
+    {
+      "usecaseKey": "DropdownButtonDemo",
+      "title": "DropdownButton",
+      "widgetClass": "{\"scope\": \"ushell_demo_app\", \"module\": \"./DropdownButtonDemo\", \"url\": \"http://localhost:3001/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {}
+    }
+  ],
+  "useCaseExtensionRules": [],
+  "commands": [
+    {
+      "uniqueCommandKey": "showDropdownDemo",
+      "label": "Dropdown",
+      "commandType": "activate-workspace",
+      "targetWorkspacePath": "Input\\Dropdown",
+      "targetWorkspaceKey": "Dropdown",
+      "iconKey": "fa-solid fa-heart"
+    }
+  ],
+  "handlers": [],
+  "staticUsecaseAssignments": [
+    {
+      "usecaseKey": "DropdownDemo",
+      "targetWorkspaceKey": "Dropdown"
+    }
+  ]
+}

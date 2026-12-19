@@ -2,6 +2,10 @@
 
 namespace AccountManagement.Model {
 
+  public class TestEntity {
+    public TransactionKind Kind { get; set; }
+  }
+
   [PrimaryIdentity("Id")]
   [UniquePropertyGroup("Id", "Id")]
   public class CashTransaction {

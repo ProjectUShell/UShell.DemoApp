@@ -4,8 +4,8 @@ const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPl
 const deps = require("./package.json").dependencies;
 module.exports = {
   output: {
-    // publicPath: "http://localhost:3001/",
-    publicPath: "https://ushell.org/ushell-demomodule/"
+    publicPath: "http://localhost:3001/",
+    // publicPath: "https://ushell.org/ushell-demomodule/"
   },
 
   resolve: {
@@ -55,7 +55,7 @@ module.exports = {
         "./EmployeeDetails": "./src/components/Employees/EmployeeDetails.jsx",
         "./PaymentList": "./src/components/Payments/PaymentList.jsx",
         "./ValidationOverview": "./src/components/ValidationOverview.jsx",
-        "./DropdownDemo": "./src/components/DropdownDemo.jsx"
+        "./DropdownDemo": "./src/components/DropdownDemo.jsx",
       },
       shared: {
         ...deps,

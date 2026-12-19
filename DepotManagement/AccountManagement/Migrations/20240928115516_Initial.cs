@@ -15,13 +15,12 @@ namespace AccountManagement.Migrations
                 name: "Nations",
                 columns: table => new
                 {
-                    Id = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    Uid = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Nations", x => x.Id);
+                    table.PrimaryKey("PK_Nations", x => x.Uid);
                 });
 
             migrationBuilder.CreateTable(
@@ -33,7 +32,7 @@ namespace AccountManagement.Migrations
                     FirstName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     LastName = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DateOfBirth = table.Column<DateTime>(type: "datetime2", nullable: false),
-                    NationalityId = table.Column<int>(type: "int", nullable: false),
+                    NationalityId = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
                     PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Email = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
@@ -44,7 +43,7 @@ namespace AccountManagement.Migrations
                         name: "FK_Persons_Nations_NationalityId",
                         column: x => x.NationalityId,
                         principalTable: "Nations",
-                        principalColumn: "Id",
+                        principalColumn: "Uid",
                         onDelete: ReferentialAction.Restrict);
                 });
 

@@ -20,11 +20,11 @@ import Workout from "./components/Workout";
 import TopMenuLayout from "./components/TopMenuLayout";
 
 const App = () => {
-
   return (
-    <BrowserRouter>
-      <TopMenuLayout></TopMenuLayout>
-    </BrowserRouter>
+    <div>Test</div>
+    // <BrowserRouter>
+    // <TopMenuLayout></TopMenuLayout>
+    // </BrowserRouter>
   );
 };
 ReactDOM.render(<App />, document.getElementById("app"));

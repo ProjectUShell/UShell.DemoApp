@@ -10,6 +10,14 @@ namespace AccountManagement.Persistence {
     public DbSet<Nation> Nations { get; set; }
     public DbSet<Address> Addresses { get; set; }
 
+    private static DbContextOptions GetOptions(string connectionString) {
+      return SqlServerDbContextOptionsExtensions.UseSqlServer(new DbContextOptionsBuilder(), connectionString).Options;
+    }
+
+    public AccountManagementDbContext(string connectionString) : base(GetOptions(connectionString)) {
+
+    }
+
     public AccountManagementDbContext(DbContextOptions<AccountManagementDbContext> options) : base(options) {
 
     }
@@ -23,7 +31,10 @@ namespace AccountManagement.Persistence {
 
       modelBuilder.Entity<Person>()
         .HasOne((p) => p.Nationality)
-        .WithMany().OnDelete(DeleteBehavior.Restrict);      
+        .WithMany().OnDelete(DeleteBehavior.Restrict);     
+      
+      modelBuilder.Entity<Nation>()
+        .HasKey((n) => n.Uid);
       
     }
   }

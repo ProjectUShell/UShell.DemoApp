@@ -7,7 +7,9 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DepotManagement.WebApi", "D
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "AccountManagement", "AccountManagement\AccountManagement.csproj", "{A0C3C070-A578-4C6C-A630-79A57735E6D7}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FundsManagement", "FundsManagement\FundsManagement.csproj", "{AD65899C-F1D5-46B4-974D-E12242F02920}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "FundsManagement", "FundsManagement\FundsManagement.csproj", "{AD65899C-F1D5-46B4-974D-E12242F02920}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ReportDemo", "ReportDemo\ReportDemo.csproj", "{B8E1CE53-BFB7-41C1-ABE9-E43292812A89}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -27,6 +29,10 @@ Global
 		{AD65899C-F1D5-46B4-974D-E12242F02920}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{AD65899C-F1D5-46B4-974D-E12242F02920}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{AD65899C-F1D5-46B4-974D-E12242F02920}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B8E1CE53-BFB7-41C1-ABE9-E43292812A89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B8E1CE53-BFB7-41C1-ABE9-E43292812A89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B8E1CE53-BFB7-41C1-ABE9-E43292812A89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B8E1CE53-BFB7-41C1-ABE9-E43292812A89}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

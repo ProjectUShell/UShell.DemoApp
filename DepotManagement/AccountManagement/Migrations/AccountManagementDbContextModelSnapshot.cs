@@ -56,6 +56,9 @@ namespace AccountManagement.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("IsMainAddress")
+                        .HasColumnType("bit");
+
                     b.Property<int>("PersonId")
                         .HasColumnType("int");
 
@@ -152,17 +155,15 @@ namespace AccountManagement.Migrations
 
             modelBuilder.Entity("AccountManagement.Model.Nation", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Uid")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("Uid");
 
                     b.ToTable("Nations");
                 });
@@ -190,12 +191,15 @@ namespace AccountManagement.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("NationalityId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("NationalityId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("SomeUid")
+                        .HasColumnType("bigint");
 
                     b.HasKey("Id");
 

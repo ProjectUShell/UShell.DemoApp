@@ -1,4 +1,5 @@
-﻿using DepotManagement.PortfolioHandling;
+﻿using AccountManagement.Model;
+using DepotManagement.PortfolioHandling;
 using FundsManagement.Persistence;
 using Microsoft.AspNetCore.Mvc;
 using System.Data.Fuse.Convenience;
@@ -23,6 +24,12 @@ namespace DepotManagement.WebApi.Controllers {
         _Logger.LogCritical(ex, ex.Message);
         return null;
       }
+    }
+
+    [HttpPost()]
+    [Route("FundsManagement/GetTestEntity")]
+    public ActionResult<TestEntity> GetCashTransaction([FromBody] TestEntity cashTransaction) {
+      return Ok(new { @return = cashTransaction });
     }
   }
 }

@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AccountManagement.Migrations
 {
     [DbContext(typeof(AccountManagementDbContext))]
-    [Migration("20240416185449_Initial")]
+    [Migration("20240928115516_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -155,17 +155,15 @@ namespace AccountManagement.Migrations
 
             modelBuilder.Entity("AccountManagement.Model.Nation", b =>
                 {
-                    b.Property<int>("Id")
+                    b.Property<Guid>("Uid")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.HasKey("Id");
+                    b.HasKey("Uid");
 
                     b.ToTable("Nations");
                 });
@@ -193,8 +191,8 @@ namespace AccountManagement.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("NationalityId")
-                        .HasColumnType("int");
+                    b.Property<Guid>("NationalityId")
+                        .HasColumnType("uniqueidentifier");
 
                     b.Property<string>("PhoneNumber")
                         .IsRequired()

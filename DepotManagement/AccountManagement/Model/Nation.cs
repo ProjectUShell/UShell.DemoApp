@@ -2,10 +2,14 @@
 
 namespace AccountManagement.Model {
 
-  [PrimaryIdentity("Id")]
-  [UniquePropertyGroup("Id", "Id")]
+  [PrimaryIdentity("Uid")]
+  [UniquePropertyGroup("Uid", "Uid")]
   public class Nation {
-    public int Id { get; set; }
+
+    [Setable(Setability.OnCreation), Required]
+    public Guid Uid { get; set; }
+
+    [Required, IdentityLabel]
     public string Name { get; set; } = string.Empty;
 
     public override string ToString() {

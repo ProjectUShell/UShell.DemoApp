@@ -7,6 +7,14 @@ namespace FundsManagement.Persistence {
     public DbSet<FundEntity> Funds { get; set; }
     public DbSet<FundsTransactionEntity> FundsTransactions { get; set; }
 
+    private static DbContextOptions GetOptions(string connectionString) {
+      return SqlServerDbContextOptionsExtensions.UseSqlServer(new DbContextOptionsBuilder(), connectionString).Options;
+    }
+
+    public FundsManagementDbContext(string connectionString) : base(GetOptions(connectionString)) {
+
+    }
+
     public FundsManagementDbContext(DbContextOptions<FundsManagementDbContext> options) : base(options) {
     }
 
