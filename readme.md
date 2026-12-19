@@ -71,7 +71,7 @@ shell and its libraries, run the local shell with the dev server against the run
 # 1. demo host (see above) on http://localhost:5300
 # 2. local shell, using the sources of the sibling repositories
 cd UShell.ReactFrontend/ushell-ts
-npm run start:demo        # http://localhost:3000
+npm start                 # http://localhost:3000 (npm run start:packages: npm packages instead of sources)
 ```
 
 Expected folder layout: `UShell.ReactFrontend`, `UShell.CommonComponents.JS` and
@@ -90,11 +90,16 @@ several modules separated by comma):
 cd js/DemoApp.Todo
 npm start                                   # http://localhost:3003
 cd UShell.ReactFrontend/ushell-ts
-npx webpack serve --mode development --env bff=http://localhost:5300 --env localLibs --env moduleDev=todo@http://localhost:3003
+npx webpack serve --mode development --env localLibs --env moduleDev=todo@http://localhost:3003
 ```
 
-Type checking of the showcase (`npm run typecheck`) uses the CommonComponents sources of the
-sibling repository (tsconfig `paths`), so it always matches what the shell runs with.
+The module bundles reference `ushell-common-components` like any external module: as npm
+devDependency (types, `dist/theme.css`); at runtime the shell provides it (module federation,
+`import: false`). They need no sibling repository.
+
+> **Until ushell-common-components 1.3.43 is published** (`dist/theme.css`, the new exports of the
+> modernization) `npm ci` in `js/*` fails. Workaround: in `UShell.CommonComponents.JS` run
+> `npm run build`, pack it as 1.3.43 and `npm install --no-save <tgz>` in the module folder.
 
 ## How the Depot Management module works
 

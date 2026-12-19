@@ -13,19 +13,7 @@
     "lib": [
       "dom",
       "es2020"
-    ],
-    "baseUrl": ".",
-    "paths": {
-      "ushell-common-components": [
-        "../../../UShell.CommonComponents.JS/src/index.tsx"
-      ],
-      "react": [
-        "./node_modules/@types/react"
-      ],
-      "react-dom": [
-        "./node_modules/@types/react-dom"
-      ]
-    }
+    ]
   },
   "include": [
     "src"

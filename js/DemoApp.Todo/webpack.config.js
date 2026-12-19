@@ -8,7 +8,7 @@
 const path = require("path");
 const ModuleFederationPlugin = require("webpack/lib/container/ModuleFederationPlugin");
 const CopyWebpackPlugin = require("copy-webpack-plugin");
-const { dependencies, ushellCommonComponents } = require("./package.json");
+const { dependencies, devDependencies } = require("./package.json");
 
 module.exports = (env, argv) => {
   const isDevServer = !!process.env.WEBPACK_SERVE;
@@ -42,7 +42,7 @@ module.exports = (env, argv) => {
           test: /\.tsx?$/,
           exclude: /node_modules/,
           loader: "ts-loader",
-          // type checking: 'npm run typecheck' (needs the sibling repository UShell.CommonComponents.JS)
+          // type checking: 'npm run typecheck'
           options: { transpileOnly: true },
         },
         { test: /\.css$/i, use: ["style-loader", "css-loader", "postcss-loader"] },
@@ -63,7 +63,7 @@ module.exports = (env, argv) => {
           // always provided by the shell: one instance for shell and all modules
           "ushell-common-components": {
             singleton: true,
-            requiredVersion: ushellCommonComponents.requiredVersion,
+            requiredVersion: devDependencies["ushell-common-components"],
             import: false,
           },
           "ushell-modulebase": {
