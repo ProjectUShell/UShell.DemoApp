@@ -7,6 +7,13 @@ import {
   LoadingScreen,
   ErrorScreen,
   NotificationLevel,
+  Dialog,
+  Drawer,
+  confirmDialog,
+  showToast,
+  Alert,
+  ProgressBar,
+  Button,
 } from 'ushell-common-components'
 import Section, { DemoButton, Example, ValueView } from '../components/Section'
 
@@ -19,6 +26,8 @@ const OverlaysPage: React.FC = () => {
   return (
     <>
       <h1 className='m-0 text-xl font-semibold'>Overlays &amp; Feedback</h1>
+
+      <DesignSystemOverlays />
 
       <Section title='Modal' components={['Modal']}>
         <div>
@@ -94,3 +103,65 @@ const OverlaysPage: React.FC = () => {
 }
 
 export default OverlaysPage
+
+/** the overlay and feedback controls of CommonComponents 2.x (documentation: npm run demo in CommonComponents) */
+const DesignSystemOverlays: React.FC = () => {
+  const [dialogOpen, setDialogOpen] = useState(false)
+  const [drawerOpen, setDrawerOpen] = useState(false)
+  const [answer, setAnswer] = useState('')
+  return (
+    <Section
+      title='Design system overlays (new in 2.0)'
+      components={['Dialog', 'Drawer', 'confirmDialog', 'showToast', 'Alert', 'ProgressBar']}
+      description='Built from the design tokens; focus handling, Escape and dark mode included.'
+    >
+      <div className='flex flex-wrap items-center gap-2'>
+        <Button variant='primary' onClick={() => setDialogOpen(true)}>
+          Dialog
+        </Button>
+        <Button onClick={() => setDrawerOpen(true)}>Drawer</Button>
+        <Button
+          variant='danger'
+          onClick={async () =>
+            setAnswer(
+              (await confirmDialog({
+                title: 'Delete the booking?',
+                message: 'The booking is removed from the account statement.',
+                confirmLabel: 'Delete',
+                danger: true,
+              }))
+                ? 'confirmed'
+                : 'cancelled',
+            )
+          }
+        >
+          Confirm
+        </Button>
+        <Button onClick={() => showToast({ message: 'Booking saved', level: 'success' })}>Toast</Button>
+        {answer && <span className='text-sm text-fg-muted'>Answer: {answer}</span>}
+      </div>
+      <Alert level='warning' title='Account is locked'>
+        Bookings are possible again after the review.
+      </Alert>
+      <ProgressBar label='Monthly closing' value={64} showValue />
+      <Dialog
+        open={dialogOpen}
+        onClose={() => setDialogOpen(false)}
+        title='Booking details'
+        footer={
+          <>
+            <Button onClick={() => setDialogOpen(false)}>Close</Button>
+            <Button variant='primary' onClick={() => setDialogOpen(false)}>
+              Save
+            </Button>
+          </>
+        }
+      >
+        <p className='m-0 text-sm'>Focus stays in the dialog; Escape or the backdrop closes it.</p>
+      </Dialog>
+      <Drawer open={drawerOpen} onClose={() => setDrawerOpen(false)} title='Account 4711'>
+        <p className='m-0 text-sm'>Details next to the list without leaving it.</p>
+      </Drawer>
+    </Section>
+  )
+}
