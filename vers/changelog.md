@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - Showcase: design system layout controls (PageHeader, Toolbar, SplitPane, Card, Divider, EmptyState, Skeleton) on "Navigation & Layout"
  - Showcase: design system navigation controls on "Navigation & Layout"
  - New Feature: showcase page "Overlays & Feedback" shows Dialog, Drawer, confirmDialog, showToast, Alert and ProgressBar
  - New Feature: showcase page "Inputs & Selection" shows the design system controls of CommonComponents 2.0
