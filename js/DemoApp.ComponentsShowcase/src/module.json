@@ -43,6 +43,14 @@
       "iconKey": "fa-table",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Data"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-binding",
+      "commandType": "activate-workspace",
+      "label": "Data binding (FUSE-fx)",
+      "iconKey": "fa-database",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Binding"
     }
   ],
   "workspaces": [
@@ -75,6 +83,12 @@
       "workspaceTitle": "Data & Tables",
       "iconName": "fa-table",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Binding",
+      "workspaceTitle": "Data binding (FUSE-fx)",
+      "iconName": "fa-database",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -97,6 +111,10 @@
     {
       "targetWorkspaceKey": "showcase.Data",
       "usecaseKey": "showcase.DataPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Binding",
+      "usecaseKey": "showcase.BindingPage"
     }
   ],
   "usecases": [
@@ -138,6 +156,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "data"
+      }
+    },
+    {
+      "usecaseKey": "showcase.BindingPage",
+      "title": "Data binding (FUSE-fx)",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "binding"
       }
     }
   ]

@@ -1,18 +1,20 @@
 import React from 'react'
-import { IWidget } from 'ushell-modulebase'
+import { IWidget, IWidgetHost } from 'ushell-modulebase'
 import InputsPage from '../pages/InputsPage'
 import NavigationPage from '../pages/NavigationPage'
 import OverlaysPage from '../pages/OverlaysPage'
 import DataPage from '../pages/DataPage'
 import ThemePage from '../pages/ThemePage'
+import BindingPage from '../pages/BindingPage'
 import '../showcase.css'
 
-const pages: { [key: string]: React.FC } = {
+const pages: { [key: string]: React.FC<{ host?: IWidgetHost }> } = {
   inputs: InputsPage,
   navigation: NavigationPage,
   overlays: OverlaysPage,
   data: DataPage,
   theme: ThemePage,
+  binding: BindingPage,
 }
 
 /**
@@ -21,11 +23,11 @@ const pages: { [key: string]: React.FC } = {
  */
 const ShowcaseWidget: React.FC<{ inputData: IWidget }> = ({ inputData }) => {
   const pageKey: string = inputData?.state?.unitOfWork?.page ?? 'inputs'
-  const Page: React.FC | undefined = pages[pageKey]
+  const Page: React.FC<{ host?: IWidgetHost }> | undefined = pages[pageKey]
   return (
     <div className='h-full w-full overflow-auto'>
       <div className='mx-auto flex max-w-5xl flex-col gap-4 p-4'>
-        {Page ? <Page /> : <div>Unknown showcase page '{pageKey}'.</div>}
+        {Page ? <Page host={inputData?.widgetHost} /> : <div>Unknown showcase page '{pageKey}'.</div>}
       </div>
     </div>
   )
