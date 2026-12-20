@@ -140,6 +140,21 @@ const BindingPage: React.FC<{ host?: IWidgetHost }> = ({ host }) => {
       </Section>
 
       <Section
+        title="Edit selected (mass edit)"
+        components={["DataSourceTable", "MassEditDialog"]}
+        description="Select accounts, then 'Edit selected': the chosen fields are set in all selected records - with the FUSE-fx mass update when the repository reports supportsMassupdate, otherwise record by record."
+      >
+        <DataSourceTable
+          aria-label="Accounts"
+          dataSource={accounts}
+          dataSourceManager={host}
+          defaultPageSize={8}
+          selectionMode="multiple"
+          massEdit
+        />
+      </Section>
+
+      <Section
         title="Known values, decimals, dates, lookups"
         components={["DataSourceTable"]}
         description="Cash transactions: Kind is an enum (choice filter), Amount a decimal (range filter), BookingDate a date (range), Account a lookup (search in the accounts)."

@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - Showcase "Data binding (FUSE-fx)": "Edit selected" (mass edit) on the accounts; the depot EF repository currently fails in `MassupdateByKeys` (FUSE-fx issue F-28), the dialog shows the server error
  - Showcase "Data binding (FUSE-fx)": `DataSourceForm` for the selected person (and "New person") against the depot repositories; a save reloads the table
 
  - Showcase: "Data binding (FUSE-fx)" - persons with advanced filter (FilterBuilder) and saved filters against the depot repositories
