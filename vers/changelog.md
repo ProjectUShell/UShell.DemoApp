@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - Showcase: design system navigation controls on "Navigation & Layout"
  - New Feature: showcase page "Overlays & Feedback" shows Dialog, Drawer, confirmDialog, showToast, Alert and ProgressBar
  - New Feature: showcase page "Inputs & Selection" shows the design system controls of CommonComponents 2.0
  - New Feature: showcase page "Theme" (all looks side by side with primary color, density and dark preview; token list)

@@ -10,6 +10,13 @@ import {
   TreeNode,
   MultiPanelLayout,
   KanbanBoard,
+  Tabs,
+  NavMenu,
+  NavMenuItem,
+  Breadcrumb,
+  SearchInput,
+  Pagination,
+  TreeItem,
 } from 'ushell-common-components'
 import Section, { Example, ValueView } from '../components/Section'
 
@@ -56,6 +63,8 @@ const NavigationPage: React.FC = () => {
   return (
     <>
       <h1 className='m-0 text-xl font-semibold'>Navigation &amp; Layout</h1>
+
+      <DesignSystemNavigation />
 
       <Section title='TabControl' components={['TabControl', 'TabItem']}>
         <div className='h-32'>
@@ -167,3 +176,72 @@ const NavigationPage: React.FC = () => {
 }
 
 export default NavigationPage
+
+const navItems: NavMenuItem[] = [
+  {
+    id: 'contracts',
+    type: 'group',
+    label: 'Contracts',
+    children: [
+      { id: 'policies', label: 'Policies', badge: 4 },
+      {
+        id: 'claims',
+        label: 'Claims',
+        children: [
+          { id: 'open', label: 'Open claims' },
+          { id: 'closed', label: 'Closed claims' },
+        ],
+      },
+    ],
+  },
+  { id: 'reports', label: 'Reports' },
+]
+
+const unitItems: TreeItem[] = [
+  {
+    id: 'hq',
+    label: 'Head Office',
+    children: [
+      { id: 'fin', label: 'Finance', children: [{ id: 'acc', label: 'Accounting' }, { id: 'tax', label: 'Tax' }] },
+      { id: 'hr', label: 'Human Resources' },
+    ],
+  },
+  { id: 'br', label: 'Branches', children: [{ id: 'muc', label: 'Munich' }] },
+]
+
+const DesignSystemNavigation: React.FC = () => {
+  const [unit, setUnit] = useState<string | null>('fin')
+  const [current, setCurrent] = useState('policies')
+  const [query, setQuery] = useState('')
+  const [page, setPage] = useState(1)
+  return (
+    <Section
+      title='Design system navigation (new in 2.0)'
+      components={['Tabs', 'NavMenu', 'Breadcrumb', 'SearchInput', 'Pagination', 'TreeView']}
+      description='Keyboard: arrow keys in tabs and menus, Escape clears the search.'
+    >
+      <Breadcrumb items={[{ label: 'Contracts', onClick: () => setCurrent('policies') }, { label: 'Policies' }, { label: 'P-2026-0042' }]} />
+      <Tabs
+        aria-label='Contract'
+        items={[
+          { id: 'general', label: 'General', content: <div className='py-3 text-sm'>General data</div> },
+          { id: 'parties', label: 'Parties', badge: 3, content: <div className='py-3 text-sm'>Policy holder and insured persons</div> },
+          { id: 'documents', label: 'Documents', content: <div className='py-3 text-sm'>Documents</div> },
+        ]}
+      />
+      <div className='flex flex-wrap items-start gap-6'>
+        <div className='w-60 rounded-panel border border-border p-2'>
+          <NavMenu aria-label='Contracts' items={navItems} value={current} onSelect={(id) => setCurrent(id)} />
+        </div>
+        <div className='flex flex-col gap-3'>
+          <SearchInput placeholder='Search contracts' onSearch={setQuery} />
+          <Pagination page={page} onPageChange={setPage} total={480} pageSize={20} />
+        </div>
+        <div className='w-64 rounded-panel border border-border p-1'>
+          <TreeView aria-label='Org units' items={unitItems} value={unit} onSelect={setUnit} defaultExpanded={['hq']} />
+        </div>
+      </div>
+      <ValueView value={{ current, query, page, unit }} />
+    </Section>
+  )
+}
