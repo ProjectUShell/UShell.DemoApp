@@ -8,6 +8,17 @@ import {
   DropdownButton,
   SearchBar,
   Option,
+  Button,
+  FormField,
+  TextInput,
+  NumberInput,
+  DateInput,
+  Select,
+  Checkbox,
+  Switch,
+  RadioGroup,
+  SplitButton,
+  Tooltip,
 } from 'ushell-common-components'
 import Section, { DemoButton, Example, ValueView } from '../components/Section'
 
@@ -43,6 +54,8 @@ const InputsPage: React.FC = () => {
   return (
     <>
       <h1 className='m-0 text-xl font-semibold'>Inputs &amp; Selection</h1>
+
+      <DesignSystemControls />
 
       <Section
         title='InputField'
@@ -133,3 +146,82 @@ const InputsPage: React.FC = () => {
 }
 
 export default InputsPage
+
+/** the design system controls of CommonComponents 2.x (documentation: npm run demo in CommonComponents) */
+const DesignSystemControls: React.FC = () => {
+  const [form, setForm] = useState<{ [key: string]: any }>({
+    name: 'Anna Müller',
+    salary: 4250.5,
+    entry: '2024-04-01',
+    country: 'DE',
+    roles: ['hr'],
+    active: true,
+    notify: false,
+    interval: 'monthly',
+  })
+  const set = (key: string) => (v: any) => setForm((f) => ({ ...f, [key]: v }))
+  return (
+    <Section
+      title='Design system controls (new in 2.0)'
+      components={['FormField', 'TextInput', 'NumberInput', 'DateInput', 'Select', 'Checkbox', 'Switch', 'RadioGroup', 'Button', 'SplitButton', 'Tooltip']}
+      description='Built only from the design tokens: they follow look, primary color, density and dark mode of the shell (cog wheel).'
+    >
+      <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
+        <FormField label='Name' required error={!form.name && 'Please enter a name'}>
+          <TextInput value={form.name} onChange={set('name')} clearable />
+        </FormField>
+        <FormField label='Gross salary'>
+          <NumberInput value={form.salary} onChange={set('salary')} decimals={2} unit='EUR' min={0} />
+        </FormField>
+        <FormField label='Entry date'>
+          <DateInput value={form.entry} onChange={set('entry')} />
+        </FormField>
+        <FormField label='Country'>
+          <Select options={countries} value={form.country} onChange={set('country')} clearable />
+        </FormField>
+        <FormField label='Roles'>
+          <Select
+            multiple
+            options={[
+              { value: 'hr', label: 'HR' },
+              { value: 'pay', label: 'Payroll' },
+              { value: 'fin', label: 'Finance' },
+            ]}
+            value={form.roles}
+            onChange={set('roles')}
+          />
+        </FormField>
+        <FormField label='Payment interval'>
+          <RadioGroup
+            orientation='horizontal'
+            value={form.interval}
+            onChange={set('interval')}
+            options={[
+              { value: 'monthly', label: 'Monthly' },
+              { value: 'yearly', label: 'Yearly' },
+            ]}
+          />
+        </FormField>
+      </div>
+      <div className='flex flex-wrap items-center gap-4'>
+        <Checkbox label='Active' checked={form.active} onChange={set('active')} />
+        <Switch label='Notifications' checked={form.notify} onChange={set('notify')} />
+      </div>
+      <div className='flex flex-wrap items-center gap-2'>
+        <SplitButton
+          variant='primary'
+          label='Save'
+          onClick={() => console.log('save', form)}
+          items={[{ label: 'Save and close' }, { label: 'Save as copy' }]}
+        />
+        <Button>Cancel</Button>
+        <Tooltip content='Resets the example'>
+          <Button variant='subtle' onClick={() => setForm((f) => ({ ...f, name: '' }))}>
+            Clear name
+          </Button>
+        </Tooltip>
+      </div>
+      <ValueView value={form} />
+    </Section>
+  )
+}
