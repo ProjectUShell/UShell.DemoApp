@@ -8,6 +8,8 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - Showcase "Data binding (FUSE-fx)": `DataSourceForm` for the selected person (and "New person") against the depot repositories; a save reloads the table
+
  - Showcase: "Data binding (FUSE-fx)" - persons with advanced filter (FilterBuilder) and saved filters against the depot repositories
  - Showcase: page "Data binding (FUSE-fx)" - `DataSourceTable` against the repositories of the depot module (persons with lookup and search, the accounts of the selected person as fixed filter, cash transactions with known values, amounts and dates)
  - Showcase: design system layout controls (PageHeader, Toolbar, SplitPane, Card, Divider, EmptyState, Skeleton) on "Navigation & Layout"

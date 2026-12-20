@@ -3,9 +3,11 @@ import { IDataSource, IWidgetHost } from "ushell-modulebase";
 import {
   Alert,
   Button,
+  DataSourceForm,
   DataSourceTable,
   DataSourceTableState,
   EmptyState,
+  showToast,
 } from "ushell-common-components";
 import Section from "../components/Section";
 
@@ -29,6 +31,9 @@ const BindingPage: React.FC<{ host?: IWidgetHost }> = ({ host }) => {
   );
   const [person, setPerson] = useState<any>(null);
   const [info, setInfo] = useState<string>("");
+  // the form edits the selected person or a new one; a save reloads the table
+  const [editNew, setEditNew] = useState<boolean>(false);
+  const [reloadKey, setReloadKey] = useState<number>(0);
 
   if (!host || !persons) {
     return (
@@ -72,6 +77,7 @@ const BindingPage: React.FC<{ host?: IWidgetHost }> = ({ host }) => {
           selectionMode="single"
           onSelectionChange={(_ids, records) => setPerson(records[0] ?? null)}
           storageKey="showcase.binding.persons"
+          reloadKey={reloadKey}
           toolbar={(table: DataSourceTableState) => (
             <span className="text-sm opacity-70">
               {table.total} persons
@@ -79,6 +85,39 @@ const BindingPage: React.FC<{ host?: IWidgetHost }> = ({ host }) => {
             </span>
           )}
         />
+      </Section>
+
+      <Section
+        title="DataSourceForm: the selected person"
+        components={["DataSourceForm", "LookupSelect"]}
+        description="One line per record: fields, labels, the lookup Nationality, required fields and what can be changed come from the FUSE-fx schema; Save writes with AddOrUpdateEntity, server errors appear at the field. 'New person' starts an empty record."
+      >
+        <div className="flex gap-2">
+          <Button size="small" variant="secondary" onClick={() => setEditNew(true)}>
+            New person
+          </Button>
+        </div>
+        {!person && !editNew ? (
+          <Alert level="info">Select a person above or start a new one.</Alert>
+        ) : (
+          <DataSourceForm
+            aria-label={editNew ? "New person" : "Person"}
+            dataSource={persons}
+            dataSourceManager={host}
+            recordKey={editNew ? undefined : (person?.id ?? person?.Id)}
+            sectionsAs="plain"
+            onCancel={editNew ? () => setEditNew(false) : undefined}
+            onSaved={(p: any, wasNew: boolean) => {
+              showToast({
+                level: "success",
+                title: wasNew ? "Person created" : "Person saved",
+                message: `${p.firstName ?? p.FirstName ?? ""} ${p.lastName ?? p.LastName ?? ""}`,
+              });
+              setEditNew(false);
+              setReloadKey((n) => n + 1);
+            }}
+          />
+        )}
       </Section>
 
       <Section
