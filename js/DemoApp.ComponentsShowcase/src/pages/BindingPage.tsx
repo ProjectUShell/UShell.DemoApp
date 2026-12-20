@@ -59,13 +59,15 @@ const BindingPage: React.FC<{ host?: IWidgetHost }> = ({ host }) => {
     <>
       <Section
         title="DataSourceTable: one line per repository"
-        components={["DataSourceTable"]}
-        description="Persons of the depot module: columns, labels and the lookup Nationality from the FUSE-fx schema; paging, sorting, counting, column filters and search on the server."
+        components={["DataSourceTable", "FilterBuilder", "SavedFilters"]}
+        description="Persons of the depot module: columns, labels and the lookup Nationality from the FUSE-fx schema; paging, sorting, counting, column filters and search on the server. 'Filter' opens the FilterBuilder (AND / OR groups), 'Saved filters' stores filters per entity."
       >
         <DataSourceTable
           aria-label="Persons"
           dataSource={persons}
           dataSourceManager={host}
+          advancedFilter
+          savedFilters
           defaultPageSize={10}
           selectionMode="single"
           onSelectionChange={(_ids, records) => setPerson(records[0] ?? null)}
