@@ -153,7 +153,10 @@
       }
     },
     { "uniqueCommandKey": "depot.nav-customer-file", "commandType": "activate-workspace", "label": "Customer File", "iconKey": "fa-address-card", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.CustomerFile" },
-    { "uniqueCommandKey": "depot.nav-contract-timeline", "commandType": "activate-workspace", "label": "Contract Timeline", "iconKey": "fa-clock", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.ContractTimeline" }
+    { "uniqueCommandKey": "depot.nav-contract-timeline", "commandType": "activate-workspace", "label": "Contract Timeline", "iconKey": "fa-clock", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.ContractTimeline" },
+    { "uniqueCommandKey": "depot.nav-dashboard", "commandType": "activate-workspace", "label": "Dashboard", "iconKey": "fa-gauge", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.Dashboard" },
+    { "uniqueCommandKey": "depot.nav-reports", "commandType": "activate-workspace", "label": "Reports", "iconKey": "fa-chart-bar", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.Reports" },
+    { "uniqueCommandKey": "depot.show-transactions", "commandType": "start-usecase", "label": "Show transactions", "menuFolder": "", "targetWorkspaceKey": "depot.Dashboard", "targetUsecaseKey": "depot.TransactionTable", "initUnitOfWork": {"mapDynamic": [{"use": "commandArgs://filter", "for": "filter"}, {"use": "commandArgs://label", "for": "origin"}]} }
   ],
 
   "workspaces": [
@@ -164,7 +167,9 @@
     { "workspaceKey": "depot.MasterData", "workspaceTitle": "Master Data", "iconName": "fa-database", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.CustomerDesk", "workspaceTitle": "Customer Desk", "iconName": "fa-table", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.CustomerFile", "workspaceTitle": "Customer File", "iconName": "fa-address-card", "workspaceAppearance": "default" },
-    { "workspaceKey": "depot.ContractTimeline", "workspaceTitle": "Contract Timeline", "iconName": "fa-clock", "workspaceAppearance": "default" }
+    { "workspaceKey": "depot.ContractTimeline", "workspaceTitle": "Contract Timeline", "iconName": "fa-clock", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Dashboard", "workspaceTitle": "Dashboard", "iconName": "fa-gauge", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Reports", "workspaceTitle": "Reports", "iconName": "fa-chart-bar", "workspaceAppearance": "default" }
   ],
 
   "staticUsecaseAssignments": [
@@ -177,7 +182,9 @@
     { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.PersonTable" },
     { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.AccountGuifad" },
     { "targetWorkspaceKey": "depot.CustomerFile", "usecaseKey": "depot.CustomerFileView" },
-    { "targetWorkspaceKey": "depot.ContractTimeline", "usecaseKey": "depot.ContractTimelineView" }
+    { "targetWorkspaceKey": "depot.ContractTimeline", "usecaseKey": "depot.ContractTimelineView" },
+    { "targetWorkspaceKey": "depot.Dashboard", "usecaseKey": "depot.DashboardView" },
+    { "targetWorkspaceKey": "depot.Reports", "usecaseKey": "depot.TransactionReports" }
   ],
 
   "usecases": [
@@ -787,6 +794,289 @@
         ],
         "zoom": "year",
         "onlyUsedRows": true
+      }
+    },
+    {
+      "usecaseKey": "depot.DashboardView",
+      "title": "Dashboard",
+      "iconName": "fa-gauge",
+      "widgetClass": "dashboard",
+      "unitOfWorkDefaults": {
+        "title": "Depot management",
+        "cards": [
+          {
+            "id": "customers",
+            "title": "Customers",
+            "widgetClass": "figure",
+            "unitOfWorkDefaults": {
+              "entityName": "Person",
+              "icon": "users"
+            }
+          },
+          {
+            "id": "deposits",
+            "title": "Deposits",
+            "widgetClass": "figure",
+            "unitOfWorkDefaults": {
+              "entityName": "CashTransaction",
+              "events": {
+                "recordsOpened": "depot.show-transactions"
+              },
+              "value": "sum(Amount)",
+              "dateField": "BookingDate",
+              "fixedValues": {
+                "Kind": 0
+              },
+              "format": {
+                "type": "currency",
+                "currency": "EUR",
+                "formatOptions": {
+                  "maximumFractionDigits": 0
+                }
+              }
+            }
+          },
+          {
+            "id": "withdrawals",
+            "title": "Withdrawals",
+            "widgetClass": "figure",
+            "unitOfWorkDefaults": {
+              "entityName": "CashTransaction",
+              "events": {
+                "recordsOpened": "depot.show-transactions"
+              },
+              "value": "sum(Amount)",
+              "dateField": "BookingDate",
+              "fixedValues": {
+                "Kind": 1
+              },
+              "goodDirection": "down",
+              "format": {
+                "type": "currency",
+                "currency": "EUR",
+                "formatOptions": {
+                  "maximumFractionDigits": 0
+                }
+              }
+            }
+          },
+          {
+            "id": "contracts",
+            "title": "Insurance contracts",
+            "widgetClass": "figure",
+            "unitOfWorkDefaults": {
+              "entityName": "InsuranceContract",
+              "icon": "shield"
+            }
+          },
+          {
+            "id": "per-month",
+            "title": "Deposits and withdrawals",
+            "widgetClass": "chart",
+            "width": 8,
+            "unitOfWorkDefaults": {
+              "entityName": "CashTransaction",
+              "events": {
+                "recordsOpened": "depot.show-transactions"
+              },
+              "groupBy": "month(BookingDate)",
+              "splitBy": "Kind",
+              "sideBySide": true,
+              "value": "sum(Amount)",
+              "format": {
+                "type": "currency",
+                "currency": "EUR",
+                "formatOptions": {
+                  "maximumFractionDigits": 0
+                }
+              }
+            }
+          },
+          {
+            "id": "nationalities",
+            "title": "Customers by nationality",
+            "widgetClass": "chart",
+            "width": 4,
+            "unitOfWorkDefaults": {
+              "entityName": "Person",
+              "groupBy": "NationalityId",
+              "orientation": "horizontal",
+              "sortBy": "^count(1)",
+              "limit": 8
+            }
+          },
+          {
+            "id": "latest",
+            "title": "Latest transactions",
+            "widgetClass": "table",
+            "width": 8,
+            "unitOfWorkDefaults": {
+              "entityName": "CashTransaction",
+              "sorting": [
+                {
+                  "key": "BookingDate",
+                  "descending": true
+                }
+              ],
+              "pageSize": 5,
+              "showSearch": false,
+              "readOnly": true
+            }
+          },
+          {
+            "id": "funds",
+            "title": "Fund transactions by fund",
+            "widgetClass": "chart",
+            "width": 4,
+            "defaultHidden": true,
+            "unitOfWorkDefaults": {
+              "entityName": "FundsTransaction",
+              "type": "donut",
+              "groupBy": "FundId"
+            }
+          }
+        ],
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "CashTransaction",
+              "displayLabel": "Transaction",
+              "displayLabelPlural": "Transactions",
+              "tableFields": [
+                "BookingDate",
+                "AccountId",
+                "Kind",
+                "Amount",
+                "CounterpartyName",
+                "Purpose"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "BookingDate",
+                  "displayLabel": "Date"
+                },
+                {
+                  "fieldName": "AccountId",
+                  "displayLabel": "Account"
+                },
+                {
+                  "fieldName": "CounterpartyName",
+                  "displayLabel": "Counterparty"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.TransactionTable",
+      "title": "Transactions {origin}",
+      "iconName": "fa-table",
+      "widgetClass": "table",
+      "unitOfWorkDefaults": {
+        "entityName": "CashTransaction",
+        "readOnly": true,
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "CashTransaction",
+              "displayLabel": "Transaction",
+              "displayLabelPlural": "Transactions",
+              "tableFields": [
+                "BookingDate",
+                "AccountId",
+                "Kind",
+                "Amount",
+                "CounterpartyName",
+                "Purpose"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "BookingDate",
+                  "displayLabel": "Date"
+                },
+                {
+                  "fieldName": "AccountId",
+                  "displayLabel": "Account"
+                },
+                {
+                  "fieldName": "CounterpartyName",
+                  "displayLabel": "Counterparty"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.TransactionReports",
+      "title": "Reports",
+      "iconName": "fa-chart-bar",
+      "widgetClass": "reports",
+      "unitOfWorkDefaults": {
+        "entityName": "CashTransaction",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "CashTransaction",
+              "displayLabel": "Transaction",
+              "displayLabelPlural": "Transactions",
+              "tableFields": [
+                "BookingDate",
+                "AccountId",
+                "Kind",
+                "Amount",
+                "CounterpartyName",
+                "Purpose"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "BookingDate",
+                  "displayLabel": "Date"
+                },
+                {
+                  "fieldName": "AccountId",
+                  "displayLabel": "Account"
+                },
+                {
+                  "fieldName": "CounterpartyName",
+                  "displayLabel": "Counterparty"
+                }
+              ]
+            }
+          ]
+        },
+        "reports": [
+          {
+            "name": "Deposits and withdrawals per month",
+            "type": "Bar",
+            "groupBy": [
+              "month(BookingDate)"
+            ],
+            "stackBy": [
+              "Kind"
+            ],
+            "reportValues": [
+              "sum(Amount)"
+            ],
+            "sideBySide": true
+          },
+          {
+            "name": "Largest counterparties",
+            "type": "Bar",
+            "horizontal": false,
+            "groupBy": [
+              "CounterpartyName"
+            ],
+            "reportValues": [
+              "sum(Amount)"
+            ],
+            "sortedBy": "^sum(Amount)",
+            "limit": 10
+          }
+        ]
       }
     }
   ]

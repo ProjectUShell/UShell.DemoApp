@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: depot module: "Dashboard" (key figures, charts, latest transactions; a click shows the transactions) and "Reports" over the transactions, both with standard modules only
  - New Feature: standard modules in the menu: "Customer File" (list with detail) and "Contract Timeline" in the depot module, "Board" and "Calendar" in the to-do module
  - New Feature: "Customer Desk" in the depot module: standard modules table, form and guifad, connected by commands (double click opens a tab, accounts of the selected customer, nation in a modal)
  - New Feature: showcase page "Calendar & Timeline": todos by due date (move, edit, create), absences in a timeline
