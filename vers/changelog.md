@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: icons for the areas in `default.ci.json`
  - New Feature: CI description `default.ci.json` with the page template `areas`; `PortfolioCiDescription` delivers it, UniversalBFF does not pass `ciDescriptionUrl` on
  - New Feature: depot module: "Start" (tiles with the number of records, first page of the portfolio), "Help" (text with links to the pages) and "API of the server", all with standard modules only
  - New Feature: depot module: "New customer" (assistant), "Import customers", "Files" (file explorer) and the documents of a customer in "Customer File", all with standard modules only

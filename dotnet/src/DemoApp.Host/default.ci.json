@@ -2,6 +2,12 @@
   "template": "areas",
   "templateOptions": {
     "breadcrumb": true,
-    "footer": "U-Shell Demo - example data only"
+    "footer": "U-Shell Demo - example data only",
+    "areaIcons": {
+      "Depot Management": "landmark",
+      "To-Do": "list-checks",
+      "Components Showcase": "layout-grid",
+      "Administration/User Management": "shield"
+    }
   }
 }
