@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: showcase page "Boards" (`DataSourceKanban` with the todos by priority, `Dashboard` with charts and a table of the depot repositories)
  - New Feature: showcase page "Reports" (`DataSourceChart` with drill-down, `ReportManager` over `DataSourceReportService`) against the depot repositories
  - New Feature: showcase page "Charts" (StatTile, LineChart, AreaChart, BarChart, PieChart)
  - Showcase "Data binding (FUSE-fx)": "Edit selected" (mass edit) on the accounts; the depot EF repository currently fails in `MassupdateByKeys` (FUSE-fx issue F-28), the dialog shows the server error

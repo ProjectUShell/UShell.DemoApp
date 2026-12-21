@@ -8,6 +8,7 @@ import ThemePage from '../pages/ThemePage'
 import BindingPage from '../pages/BindingPage'
 import ChartsPage from '../pages/ChartsPage'
 import ReportsPage from '../pages/ReportsPage'
+import BoardsPage from '../pages/BoardsPage'
 import '../showcase.css'
 
 const pages: { [key: string]: React.FC<{ host?: IWidgetHost }> } = {
@@ -19,6 +20,7 @@ const pages: { [key: string]: React.FC<{ host?: IWidgetHost }> } = {
   binding: BindingPage,
   charts: ChartsPage,
   reports: ReportsPage,
+  boards: BoardsPage,
 }
 
 /**

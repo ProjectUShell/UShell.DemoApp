@@ -67,6 +67,14 @@
       "iconKey": "fa-chart-line",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Reports"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-boards",
+      "commandType": "activate-workspace",
+      "label": "Boards",
+      "iconKey": "fa-table-columns",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Boards"
     }
   ],
   "workspaces": [
@@ -117,6 +125,12 @@
       "workspaceTitle": "Reports",
       "iconName": "fa-chart-line",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Boards",
+      "workspaceTitle": "Boards",
+      "iconName": "fa-table-columns",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -151,6 +165,10 @@
     {
       "targetWorkspaceKey": "showcase.Reports",
       "usecaseKey": "showcase.ReportsPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Boards",
+      "usecaseKey": "showcase.BoardsPage"
     }
   ],
   "usecases": [
@@ -216,6 +234,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "reports"
+      }
+    },
+    {
+      "usecaseKey": "showcase.BoardsPage",
+      "title": "Boards",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "boards"
       }
     }
   ]
