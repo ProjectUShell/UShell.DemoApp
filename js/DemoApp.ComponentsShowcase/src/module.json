@@ -91,6 +91,14 @@
       "iconKey": "files",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Documents"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-import",
+      "commandType": "activate-workspace",
+      "label": "Import",
+      "iconKey": "file-spreadsheet",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Import"
     }
   ],
   "workspaces": [
@@ -159,6 +167,12 @@
       "workspaceTitle": "Files & Documents",
       "iconName": "files",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Import",
+      "workspaceTitle": "Import",
+      "iconName": "file-spreadsheet",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -205,6 +219,10 @@
     {
       "targetWorkspaceKey": "showcase.Documents",
       "usecaseKey": "showcase.DocumentsPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Import",
+      "usecaseKey": "showcase.ImportPage"
     }
   ],
   "usecases": [
@@ -294,6 +312,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "documents"
+      }
+    },
+    {
+      "usecaseKey": "showcase.ImportPage",
+      "title": "Import",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "import"
       }
     }
   ]

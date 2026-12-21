@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: showcase page "Import": persons of the depot module and own data from CSV and Excel files
  - New Feature: depot module: documents of persons (`PersonDocument`, new migration), contents in a folder behind `IAfsRepository` (KornSW.AbstractFileSystem) with a check of type and size on the server; folder: configuration `DepotManagement:DocumentsDirectory`
  - Showcase page "Files & Documents": documents of a person, files of a folder, files in a form
  - New Feature: showcase: file explorer (`AfsExplorer`) for the folder "Shared"

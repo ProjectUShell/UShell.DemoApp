@@ -11,6 +11,7 @@ import ReportsPage from '../pages/ReportsPage'
 import BoardsPage from '../pages/BoardsPage'
 import WizardPage from '../pages/WizardPage'
 import DocumentsPage from '../pages/DocumentsPage'
+import ImportPage from '../pages/ImportPage'
 import '../showcase.css'
 
 export interface ShowcasePageProps {
@@ -30,6 +31,7 @@ const pages: { [key: string]: React.FC<ShowcasePageProps> } = {
   boards: BoardsPage,
   wizard: WizardPage,
   documents: DocumentsPage,
+  import: ImportPage,
 }
 
 /**
