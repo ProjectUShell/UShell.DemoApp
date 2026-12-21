@@ -54,6 +54,103 @@
       "iconKey": "fa-database",
       "menuFolder": "Depot Management",
       "targetWorkspaceKey": "depot.MasterData"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-customer-desk",
+      "commandType": "activate-workspace",
+      "label": "Customer Desk",
+      "iconKey": "fa-table",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.CustomerDesk"
+    },
+    {
+      "uniqueCommandKey": "depot.open-person",
+      "commandType": "start-usecase",
+      "label": "Open person",
+      "menuFolder": "",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.PersonForm",
+      "initUnitOfWork": {
+        "mapDynamic": [
+          {
+            "use": "commandArgs://key",
+            "for": "recordKey"
+          },
+          {
+            "use": "commandArgs://label",
+            "for": "recordLabel"
+          }
+        ]
+      }
+    },
+    {
+      "uniqueCommandKey": "depot.new-person",
+      "commandType": "start-usecase",
+      "label": "New person",
+      "menuFolder": "",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.PersonForm",
+      "initUnitOfWork": {
+        "mapDynamic": [
+          {
+            "use": "commandArgs://values",
+            "for": "defaultValues"
+          }
+        ]
+      }
+    },
+    {
+      "uniqueCommandKey": "depot.open-account",
+      "commandType": "start-usecase",
+      "label": "Open account",
+      "menuFolder": "",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.AccountForm",
+      "initUnitOfWork": {
+        "mapDynamic": [
+          {
+            "use": "commandArgs://key",
+            "for": "recordKey"
+          },
+          {
+            "use": "commandArgs://label",
+            "for": "recordLabel"
+          }
+        ]
+      }
+    },
+    {
+      "uniqueCommandKey": "depot.open-nation",
+      "commandType": "start-usecase",
+      "label": "Open nation",
+      "menuFolder": "",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.NationForm",
+      "initUnitOfWork": {
+        "mapDynamic": [
+          {
+            "use": "commandArgs://key",
+            "for": "recordKey"
+          }
+        ]
+      }
+    },
+    {
+      "uniqueCommandKey": "depot.accounts-of-person",
+      "commandType": "start-usecase",
+      "label": "Accounts of the customer",
+      "menuOwnerUsecaseKey": "depot.PersonTable",
+      "menuFolder": "",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.PersonAccounts",
+      "initUnitOfWork": {
+        "mapDynamic": [
+          {
+            "use": "unitOfWork://selectedKeys.0",
+            "for": "fixedValues.PersonId"
+          }
+        ]
+      }
     }
   ],
 
@@ -62,7 +159,8 @@
     { "workspaceKey": "depot.Banking", "workspaceTitle": "Accounts & Transactions", "iconName": "fa-building-columns", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.Investments", "workspaceTitle": "Depots & Funds", "iconName": "fa-chart-line", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.Insurance", "workspaceTitle": "Insurance", "iconName": "fa-shield-halved", "workspaceAppearance": "default" },
-    { "workspaceKey": "depot.MasterData", "workspaceTitle": "Master Data", "iconName": "fa-database", "workspaceAppearance": "default" }
+    { "workspaceKey": "depot.MasterData", "workspaceTitle": "Master Data", "iconName": "fa-database", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.CustomerDesk", "workspaceTitle": "Customer Desk", "iconName": "fa-table", "workspaceAppearance": "default" }
   ],
 
   "staticUsecaseAssignments": [
@@ -71,7 +169,9 @@
     { "targetWorkspaceKey": "depot.Investments", "usecaseKey": "depot.Depots" },
     { "targetWorkspaceKey": "depot.Investments", "usecaseKey": "depot.Funds" },
     { "targetWorkspaceKey": "depot.Insurance", "usecaseKey": "depot.InsuranceContracts" },
-    { "targetWorkspaceKey": "depot.MasterData", "usecaseKey": "depot.Nations" }
+    { "targetWorkspaceKey": "depot.MasterData", "usecaseKey": "depot.Nations" },
+    { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.PersonTable" },
+    { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.AccountGuifad" }
   ],
 
   "usecases": [
@@ -232,6 +332,320 @@
             }
           ]
         }
+      }
+    },
+    {
+      "usecaseKey": "depot.PersonTable",
+      "title": "Customers",
+      "widgetClass": "table",
+      "unitOfWorkDefaults": {
+        "entityName": "Person",
+        "selectionMode": "single",
+        "advancedFilter": true,
+        "sorting": [
+          {
+            "key": "LastName",
+            "descending": false
+          }
+        ],
+        "events": {
+          "recordOpened": "depot.open-person",
+          "newRecord": "depot.new-person"
+        },
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Person",
+              "displayLabel": "Person",
+              "displayLabelPlural": "People",
+              "identityLabelPattern": "{FirstName} {LastName}",
+              "tableFields": [
+                "LastName",
+                "FirstName",
+                "DateOfBirth",
+                "Email",
+                "PhoneNumber"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "FirstName",
+                  "displayLabel": "First Name"
+                },
+                {
+                  "fieldName": "LastName",
+                  "displayLabel": "Last Name"
+                },
+                {
+                  "fieldName": "DateOfBirth",
+                  "displayLabel": "Date of Birth",
+                  "required": true,
+                  "showTimePortion": false
+                },
+                {
+                  "fieldName": "Email",
+                  "displayLabel": "E-Mail"
+                },
+                {
+                  "fieldName": "PhoneNumber",
+                  "displayLabel": "Phone"
+                },
+                {
+                  "fieldName": "NationalityId",
+                  "displayLabel": "Nationality"
+                }
+              ],
+              "partitions": [
+                {
+                  "name": "Person",
+                  "type": "group",
+                  "fields": [
+                    "FirstName",
+                    "LastName",
+                    "DateOfBirth",
+                    "NationalityId"
+                  ]
+                },
+                {
+                  "name": "Contact",
+                  "type": "group",
+                  "fields": [
+                    "Email",
+                    "PhoneNumber"
+                  ]
+                }
+              ],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.AccountGuifad",
+      "title": "Accounts",
+      "widgetClass": "guifad",
+      "unitOfWorkDefaults": {
+        "entityName": "Account",
+        "events": {
+          "recordOpened": {
+            "Account": "depot.open-account",
+            "Person": "depot.open-person"
+          }
+        },
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Account",
+              "displayLabel": "Account",
+              "displayLabelPlural": "Accounts",
+              "identityLabelPattern": "{Iban}",
+              "tableFields": [
+                "Iban",
+                "Currency",
+                "OpenedOn",
+                "PersonId"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "Iban",
+                  "displayLabel": "IBAN"
+                },
+                {
+                  "fieldName": "OpenedOn",
+                  "displayLabel": "Opened On"
+                },
+                {
+                  "fieldName": "PersonId",
+                  "displayLabel": "Owner"
+                }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.PersonForm",
+      "title": "Customer {recordLabel}",
+      "iconName": "fa-user",
+      "widgetClass": "form",
+      "unitOfWorkDefaults": {
+        "entityName": "Person",
+        "allowDelete": true,
+        "events": {
+          "recordOpened": {
+            "Nation": "depot.open-nation"
+          }
+        },
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Person",
+              "displayLabel": "Person",
+              "displayLabelPlural": "People",
+              "identityLabelPattern": "{FirstName} {LastName}",
+              "tableFields": [
+                "LastName",
+                "FirstName",
+                "DateOfBirth",
+                "Email",
+                "PhoneNumber"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "FirstName",
+                  "displayLabel": "First Name"
+                },
+                {
+                  "fieldName": "LastName",
+                  "displayLabel": "Last Name"
+                },
+                {
+                  "fieldName": "DateOfBirth",
+                  "displayLabel": "Date of Birth",
+                  "required": true,
+                  "showTimePortion": false
+                },
+                {
+                  "fieldName": "Email",
+                  "displayLabel": "E-Mail"
+                },
+                {
+                  "fieldName": "PhoneNumber",
+                  "displayLabel": "Phone"
+                },
+                {
+                  "fieldName": "NationalityId",
+                  "displayLabel": "Nationality"
+                }
+              ],
+              "partitions": [
+                {
+                  "name": "Person",
+                  "type": "group",
+                  "fields": [
+                    "FirstName",
+                    "LastName",
+                    "DateOfBirth",
+                    "NationalityId"
+                  ]
+                },
+                {
+                  "name": "Contact",
+                  "type": "group",
+                  "fields": [
+                    "Email",
+                    "PhoneNumber"
+                  ]
+                }
+              ],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.AccountForm",
+      "title": "Account {recordLabel}",
+      "widgetClass": "form",
+      "unitOfWorkDefaults": {
+        "entityName": "Account",
+        "events": {
+          "recordOpened": {
+            "Person": "depot.open-person"
+          }
+        },
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Account",
+              "displayLabel": "Account",
+              "displayLabelPlural": "Accounts",
+              "identityLabelPattern": "{Iban}",
+              "tableFields": [
+                "Iban",
+                "Currency",
+                "OpenedOn",
+                "PersonId"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "Iban",
+                  "displayLabel": "IBAN"
+                },
+                {
+                  "fieldName": "OpenedOn",
+                  "displayLabel": "Opened On"
+                },
+                {
+                  "fieldName": "PersonId",
+                  "displayLabel": "Owner"
+                }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.PersonAccounts",
+      "title": "Accounts of the customer",
+      "widgetClass": "table",
+      "unitOfWorkDefaults": {
+        "entityName": "Account",
+        "hiddenFields": [
+          "PersonId"
+        ],
+        "events": {
+          "recordOpened": "depot.open-account"
+        },
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Account",
+              "displayLabel": "Account",
+              "displayLabelPlural": "Accounts",
+              "identityLabelPattern": "{Iban}",
+              "tableFields": [
+                "Iban",
+                "Currency",
+                "OpenedOn",
+                "PersonId"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "Iban",
+                  "displayLabel": "IBAN"
+                },
+                {
+                  "fieldName": "OpenedOn",
+                  "displayLabel": "Opened On"
+                },
+                {
+                  "fieldName": "PersonId",
+                  "displayLabel": "Owner"
+                }
+              ],
+              "partitions": [],
+              "dislpayRemainingFields": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.NationForm",
+      "title": "Nation",
+      "iconName": "modal",
+      "widgetClass": "form",
+      "unitOfWorkDefaults": {
+        "entityName": "Nation",
+        "closeAfterSave": true
       }
     }
   ]
