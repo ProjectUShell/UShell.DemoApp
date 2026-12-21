@@ -151,7 +151,9 @@
           }
         ]
       }
-    }
+    },
+    { "uniqueCommandKey": "depot.nav-customer-file", "commandType": "activate-workspace", "label": "Customer File", "iconKey": "fa-address-card", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.CustomerFile" },
+    { "uniqueCommandKey": "depot.nav-contract-timeline", "commandType": "activate-workspace", "label": "Contract Timeline", "iconKey": "fa-clock", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.ContractTimeline" }
   ],
 
   "workspaces": [
@@ -160,7 +162,9 @@
     { "workspaceKey": "depot.Investments", "workspaceTitle": "Depots & Funds", "iconName": "fa-chart-line", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.Insurance", "workspaceTitle": "Insurance", "iconName": "fa-shield-halved", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.MasterData", "workspaceTitle": "Master Data", "iconName": "fa-database", "workspaceAppearance": "default" },
-    { "workspaceKey": "depot.CustomerDesk", "workspaceTitle": "Customer Desk", "iconName": "fa-table", "workspaceAppearance": "default" }
+    { "workspaceKey": "depot.CustomerDesk", "workspaceTitle": "Customer Desk", "iconName": "fa-table", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.CustomerFile", "workspaceTitle": "Customer File", "iconName": "fa-address-card", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.ContractTimeline", "workspaceTitle": "Contract Timeline", "iconName": "fa-clock", "workspaceAppearance": "default" }
   ],
 
   "staticUsecaseAssignments": [
@@ -171,7 +175,9 @@
     { "targetWorkspaceKey": "depot.Insurance", "usecaseKey": "depot.InsuranceContracts" },
     { "targetWorkspaceKey": "depot.MasterData", "usecaseKey": "depot.Nations" },
     { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.PersonTable" },
-    { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.AccountGuifad" }
+    { "targetWorkspaceKey": "depot.CustomerDesk", "usecaseKey": "depot.AccountGuifad" },
+    { "targetWorkspaceKey": "depot.CustomerFile", "usecaseKey": "depot.CustomerFileView" },
+    { "targetWorkspaceKey": "depot.ContractTimeline", "usecaseKey": "depot.ContractTimelineView" }
   ],
 
   "usecases": [
@@ -646,6 +652,141 @@
       "unitOfWorkDefaults": {
         "entityName": "Nation",
         "closeAfterSave": true
+      }
+    },
+    {
+      "usecaseKey": "depot.CustomerFileView",
+      "title": "Customer File",
+      "widgetClass": "list-detail",
+      "unitOfWorkDefaults": {
+        "entityName": "Person",
+        "fields": [
+          "LastName",
+          "FirstName"
+        ],
+        "sorting": [
+          {
+            "key": "LastName",
+            "descending": false
+          }
+        ],
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Person",
+              "displayLabel": "Person",
+              "displayLabelPlural": "People",
+              "identityLabelPattern": "{FirstName} {LastName}",
+              "tableFields": [
+                "LastName",
+                "FirstName",
+                "DateOfBirth",
+                "Email",
+                "PhoneNumber"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "FirstName",
+                  "displayLabel": "First Name"
+                },
+                {
+                  "fieldName": "LastName",
+                  "displayLabel": "Last Name"
+                },
+                {
+                  "fieldName": "DateOfBirth",
+                  "displayLabel": "Date of Birth",
+                  "required": true,
+                  "showTimePortion": false
+                },
+                {
+                  "fieldName": "Email",
+                  "displayLabel": "E-Mail"
+                },
+                {
+                  "fieldName": "PhoneNumber",
+                  "displayLabel": "Phone"
+                },
+                {
+                  "fieldName": "NationalityId",
+                  "displayLabel": "Nationality"
+                }
+              ],
+              "partitions": [
+                {
+                  "name": "Person",
+                  "type": "group",
+                  "fields": [
+                    "FirstName",
+                    "LastName",
+                    "DateOfBirth",
+                    "NationalityId"
+                  ]
+                },
+                {
+                  "name": "Contact",
+                  "type": "group",
+                  "fields": [
+                    "Email",
+                    "PhoneNumber"
+                  ]
+                }
+              ],
+              "dislpayRemainingFields": true
+            }
+          ]
+        },
+        "details": [
+          {
+            "title": "Data",
+            "widgetClass": "form"
+          },
+          {
+            "title": "Accounts",
+            "widgetClass": "table",
+            "keyField": "PersonId",
+            "unitOfWorkDefaults": {
+              "entityName": "Account",
+              "showSearch": false
+            }
+          },
+          {
+            "title": "Addresses",
+            "widgetClass": "table",
+            "keyField": "PersonId",
+            "unitOfWorkDefaults": {
+              "entityName": "Address",
+              "showSearch": false
+            }
+          },
+          {
+            "title": "Depots",
+            "widgetClass": "table",
+            "keyField": "PersonId",
+            "unitOfWorkDefaults": {
+              "entityName": "Depot",
+              "showSearch": false
+            }
+          }
+        ]
+      }
+    },
+    {
+      "usecaseKey": "depot.ContractTimelineView",
+      "title": "Contract Timeline",
+      "widgetClass": "timeline",
+      "unitOfWorkDefaults": {
+        "entityName": "InsuranceContract",
+        "rowField": "PersonId",
+        "rowHeader": "Customer",
+        "rowDescriptionField": "FirstName",
+        "startField": "StartDate",
+        "titleField": "Product",
+        "descriptionFields": [
+          "ContractNumber"
+        ],
+        "zoom": "year",
+        "onlyUsedRows": true
       }
     }
   ]

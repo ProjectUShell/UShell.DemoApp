@@ -28,6 +28,22 @@
       "iconKey": "fa-table",
       "menuFolder": "To-Do",
       "targetWorkspaceKey": "todo.Table"
+    },
+    {
+      "uniqueCommandKey": "todo.nav-board",
+      "commandType": "activate-workspace",
+      "label": "Board",
+      "iconKey": "fa-table-columns",
+      "menuFolder": "To-Do",
+      "targetWorkspaceKey": "todo.Board"
+    },
+    {
+      "uniqueCommandKey": "todo.nav-calendar",
+      "commandType": "activate-workspace",
+      "label": "Calendar",
+      "iconKey": "fa-calendar",
+      "menuFolder": "To-Do",
+      "targetWorkspaceKey": "todo.Calendar"
     }
   ],
   "workspaces": [
@@ -42,6 +58,18 @@
       "workspaceTitle": "All Tasks",
       "iconName": "fa-table",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "todo.Board",
+      "workspaceTitle": "Board",
+      "iconName": "fa-table-columns",
+      "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "todo.Calendar",
+      "workspaceTitle": "Calendar",
+      "iconName": "fa-calendar",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -52,6 +80,14 @@
     {
       "targetWorkspaceKey": "todo.Table",
       "usecaseKey": "todo.TodoTable"
+    },
+    {
+      "targetWorkspaceKey": "todo.Board",
+      "usecaseKey": "todo.TodoBoard"
+    },
+    {
+      "targetWorkspaceKey": "todo.Calendar",
+      "usecaseKey": "todo.TodoCalendar"
     }
   ],
   "usecases": [
@@ -71,6 +107,91 @@
       "widgetClass": "guifad",
       "unitOfWorkDefaults": {
         "entityName": "TodoItem",
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "TodoItem",
+              "displayLabel": "Task",
+              "displayLabelPlural": "Tasks",
+              "tableFields": [
+                "Id",
+                "Title",
+                "Priority",
+                "DueDate",
+                "Done"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "Priority",
+                  "displayLabel": "Priority",
+                  "dropdownStaticEntries": {
+                    "1": "Low",
+                    "2": "Normal",
+                    "3": "High"
+                  }
+                },
+                {
+                  "fieldName": "DueDate",
+                  "displayLabel": "Due"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "todo.TodoBoard",
+      "title": "Board",
+      "widgetClass": "kanban",
+      "unitOfWorkDefaults": {
+        "entityName": "TodoItem",
+        "columnField": "Priority",
+        "cardFields": [
+          "DueDate",
+          "Done"
+        ],
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "TodoItem",
+              "displayLabel": "Task",
+              "displayLabelPlural": "Tasks",
+              "tableFields": [
+                "Id",
+                "Title",
+                "Priority",
+                "DueDate",
+                "Done"
+              ],
+              "fieldLayouts": [
+                {
+                  "fieldName": "Priority",
+                  "displayLabel": "Priority",
+                  "dropdownStaticEntries": {
+                    "1": "Low",
+                    "2": "Normal",
+                    "3": "High"
+                  }
+                },
+                {
+                  "fieldName": "DueDate",
+                  "displayLabel": "Due"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "todo.TodoCalendar",
+      "title": "Calendar",
+      "widgetClass": "calendar",
+      "unitOfWorkDefaults": {
+        "entityName": "TodoItem",
+        "startField": "DueDate",
+        "categoryField": "Priority",
         "layoutDescription": {
           "entityLayouts": [
             {
