@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - Showcase page "Theme": the icon set and an icon registered by the module
  - New Feature: showcase page "Boards" (`DataSourceKanban` with the todos by priority, `Dashboard` with charts and a table of the depot repositories)
  - New Feature: showcase page "Reports" (`DataSourceChart` with drill-down, `ReportManager` over `DataSourceReportService`) against the depot repositories
  - New Feature: showcase page "Charts" (StatTile, LineChart, AreaChart, BarChart, PieChart)

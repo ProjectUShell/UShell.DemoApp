@@ -3,11 +3,23 @@ import {
   applyUShellTheme,
   defaultUShellPrimaryColor,
   getAppliedUShellTheme,
+  Icon,
+  iconGroups,
+  registerIcons,
   UShellDensity,
   ushellLooks,
   ushellPrimaryColors,
 } from "ushell-common-components";
 import Section from "../components/Section";
+
+// an icon of this module: works by name here and in the menu of the shell
+registerIcons({
+  "showcase-hexagon": (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+      <path d="M12 2.5 20.5 7.25v9.5L12 21.5l-8.5-4.75v-9.5z" />
+    </svg>
+  ),
+});
 
 /** semantic tokens of the U-Shell theme (Tailwind classes bg-<token>, text-<token>, border-<token>) */
 const tokenGroups: { title: string; tokens: string[] }[] = [
@@ -275,6 +287,22 @@ const ThemePage: React.FC = () => {
             </div>
           </div>
         ))}
+      </Section>
+      <Section
+        title="Icons"
+        components={["Icon", "registerIcons"]}
+        description="One set by name, also for iconKey and iconName in module.json (fa-... names work too). The last one is registered by this module."
+      >
+        <div className="flex flex-wrap gap-3">
+          {Object.values(iconGroups)
+            .flatMap((g) => Object.keys(g))
+            .concat("showcase-hexagon")
+            .map((name) => (
+              <span key={name} title={name}>
+                <Icon name={name} size="large" />
+              </span>
+            ))}
+        </div>
       </Section>
     </>
   );
