@@ -13,6 +13,14 @@ import {
   TextInput,
   NumberInput,
   DateInput,
+  CurrencyInput,
+  PercentInput,
+  IbanInput,
+  TaxIdInput,
+  PeriodInput,
+  MonthInput,
+  TimeInput,
+  DurationInput,
   Select,
   Checkbox,
   Switch,
@@ -56,6 +64,7 @@ const InputsPage: React.FC = () => {
       <h1 className='m-0 text-xl font-semibold'>Inputs &amp; Selection</h1>
 
       <DesignSystemControls />
+      <BusinessInputs />
 
       <Section
         title='InputField'
@@ -148,6 +157,62 @@ const InputsPage: React.FC = () => {
 export default InputsPage
 
 /** the design system controls of CommonComponents 2.x (documentation: npm run demo in CommonComponents) */
+const BusinessInputs = () => {
+  const [v, setV] = useState<any>({
+    amount: 1250.5,
+    currency: 'EUR',
+    rate: 0.19,
+    iban: 'DE89370400440532013000',
+    taxId: '86095742719',
+    period: { from: '2026-01-01', to: null },
+    month: '2026-12',
+    start: '08:30',
+    minutes: 450,
+  })
+  const set = (key: string) => (value: any) => setV((x: any) => ({ ...x, [key]: value }))
+  return (
+    <Section
+      title='Business inputs'
+      components={['CurrencyInput', 'PercentInput', 'IbanInput', 'TaxIdInput', 'PeriodInput', 'MonthInput', 'TimeInput', 'DurationInput']}
+      description='Type freely (830, 7.5, 12/26, an IBAN with spaces); a wrong value is reported when the input is left. In module.json the field layout uses them with "valueFormat".'
+    >
+      <div className='grid grid-cols-1 gap-4 md:grid-cols-3'>
+        <FormField label='Amount'>
+          <CurrencyInput
+            value={v.amount}
+            onChange={set('amount')}
+            currency={v.currency}
+            currencies={['EUR', 'CHF', 'JPY']}
+            onCurrencyChange={set('currency')}
+          />
+        </FormField>
+        <FormField label='Tax rate' description='Stored as 0.19'>
+          <PercentInput value={v.rate} onChange={set('rate')} storedAs='fraction' min={0} max={1} />
+        </FormField>
+        <FormField label='IBAN'>
+          <IbanInput value={v.iban} onChange={set('iban')} />
+        </FormField>
+        <FormField label='Tax ID'>
+          <TaxIdInput value={v.taxId} onChange={set('taxId')} />
+        </FormField>
+        <FormField label='Valid'>
+          <PeriodInput value={v.period} onChange={set('period')} />
+        </FormField>
+        <FormField label='Payroll month'>
+          <MonthInput value={v.month} onChange={set('month')} />
+        </FormField>
+        <FormField label='Start of work'>
+          <TimeInput value={v.start} onChange={set('start')} />
+        </FormField>
+        <FormField label='Working time' description='Stored in minutes'>
+          <DurationInput value={v.minutes} onChange={set('minutes')} />
+        </FormField>
+      </div>
+      <ValueView value={v} />
+    </Section>
+  )
+}
+
 const DesignSystemControls: React.FC = () => {
   const [form, setForm] = useState<{ [key: string]: any }>({
     name: 'Anna Müller',
