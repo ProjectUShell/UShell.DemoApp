@@ -1,5 +1,6 @@
 {
   "template": "areas",
+  "allowTemplateChange": true,
   "templateOptions": {
     "breadcrumb": true,
     "footer": "U-Shell Demo - example data only",
