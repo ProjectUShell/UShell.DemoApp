@@ -99,6 +99,14 @@
       "iconKey": "file-spreadsheet",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Import"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-calendar",
+      "commandType": "activate-workspace",
+      "label": "Calendar & Timeline",
+      "iconKey": "calendar",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Calendar"
     }
   ],
   "workspaces": [
@@ -173,6 +181,12 @@
       "workspaceTitle": "Import",
       "iconName": "file-spreadsheet",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Calendar",
+      "workspaceTitle": "Calendar & Timeline",
+      "iconName": "calendar",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -223,6 +237,10 @@
     {
       "targetWorkspaceKey": "showcase.Import",
       "usecaseKey": "showcase.ImportPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Calendar",
+      "usecaseKey": "showcase.CalendarPage"
     }
   ],
   "usecases": [
@@ -320,6 +338,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "import"
+      }
+    },
+    {
+      "usecaseKey": "showcase.CalendarPage",
+      "title": "Calendar & Timeline",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "calendar"
       }
     }
   ]
