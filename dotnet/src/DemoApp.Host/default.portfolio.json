@@ -1,5 +1,6 @@
 {
   "applicationTitle": "U-Shell Demo",
+  "ciDescriptionUrl": "default.ci.json",
   "landingWorkspaceName": "depot.Start",
   "moduleDescriptionUrls": [
     "depot",

@@ -27,6 +27,8 @@
   <ItemGroup>
     <!-- product definitions (FileBasedProductDefinitionProvider reads '*.portfolio.json' from the output dir) -->
     <None Update="*.portfolio.json" CopyToOutputDirectory="PreserveNewest" />
+    <!-- look and page template of a product ('ciDescriptionUrl' of the portfolio) -->
+    <None Update="*.ci.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
   <ItemGroup>

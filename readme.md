@@ -133,4 +133,5 @@ See the remarks in `Infrastructure/`:
 - `ModuleJsonLoader`: JToken normalization and module-relative datastore URLs (same code as in the User Management module).
 - `PrimaryUiTokenSourceBinder`: a module has no official way to bind its datastores (and its own services) to the primary UI logon token (UShell backlog UB-25).
 - `IDepotSchemaProvider` / `ITodoSchemaProvider`: UniversalBFF registers UJMW services as singleton per contract type, so two modules with `ISchemaProvider` would both answer with the schema registered last; each module uses its own contract.
+- `DemoApp.Host`, `PortfolioCiDescription`: UniversalBFF drops `ciDescriptionUrl` of the portfolio file; the middleware adds it and delivers `*.ci.json`.
 - `DemoApp.Host`: `BffStartupArgs.CreateDefault` is internal, the swagger setup needs the XML docs of all packages in the output directory, and `SmartStandards.Logging.Centralized` must be referenced directly (version pin in the `UniversalBFF.AspHost` 1.1.1 nuspec).

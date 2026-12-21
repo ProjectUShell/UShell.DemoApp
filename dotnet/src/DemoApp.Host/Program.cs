@@ -1,6 +1,7 @@
 using UniversalBFF;
 using UShell.DemoApp.DepotManagement;
 using UShell.DemoApp.DepotManagement.Persistence;
+using UShell.DemoApp.Host;
 using UShell.DemoApp.Todo.Persistence;
 
 WebApplicationBuilder builder = WebApplication.CreateBuilder(args);
@@ -38,6 +39,9 @@ UniversalBFF.Program.ConfigureServices(builder.Services, config, bffArgs);
 WebApplication app = builder.Build();
 
 app.UseDefaultFiles();
+
+// look and page template of the portfolio (see PortfolioCiDescription)
+app.UsePortfolioCiDescription(AppContext.BaseDirectory);
 
 UniversalBFF.Program.RunApplication(app, config, app.Services, app.Environment, app.Lifetime);
 
