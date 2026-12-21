@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react'
 import {
-  AfsDocuments,
+  AfsExplorer,
   AfsFileStore,
   Alert,
   DataSourceDocuments,
@@ -77,18 +77,17 @@ const DocumentsPage: React.FC<ShowcasePageProps> = ({ host, state }) => {
       )}
       {stores && (
         <Section
-          title='Files of a folder'
-          components={['AfsDocuments']}
-          description='The same repository without database: the folder "Shared".'
+          title='File explorer'
+          components={['AfsExplorer']}
+          description='The same repository without database, below the folder "Shared". Drag a file by its name to a folder or use "Move to…".'
         >
-          <AfsDocuments
+          <AfsExplorer
             aria-label='Shared files'
+            rootLabel='Shared'
             store={stores.folder}
             directory='Shared'
             accept={accept}
             maxSize={maxSize}
-            preview='panel'
-            defaultView='tiles'
           />
         </Section>
       )}
