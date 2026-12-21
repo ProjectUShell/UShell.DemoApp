@@ -8,6 +8,8 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: depot module: documents of persons (`PersonDocument`, new migration), contents in a folder behind `IAfsRepository` (KornSW.AbstractFileSystem) with a check of type and size on the server; folder: configuration `DepotManagement:DocumentsDirectory`
+ - Showcase page "Files & Documents": documents of a person, files of a folder, files in a form
  - Showcase page "Wizard": hiring example with its progress in the unit of work, new person of the depot module, stepper
  - Showcase page "Inputs & Selection": business inputs (amount, percent, IBAN, tax ID, period, month, time, duration)
 

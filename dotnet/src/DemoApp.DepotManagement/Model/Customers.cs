@@ -58,6 +58,9 @@ namespace UShell.DemoApp.DepotManagement.Model {
     [Dependent]
     public virtual ObservableCollection<InsuranceContract> InsuranceContracts { get; set; } = new ObservableCollection<InsuranceContract>();
 
+    [Dependent]
+    public virtual ObservableCollection<PersonDocument> Documents { get; set; } = new ObservableCollection<PersonDocument>();
+
   }
 
   [PrimaryIdentity(nameof(Id))]

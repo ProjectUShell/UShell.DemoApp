@@ -1,4 +1,5 @@
 using UniversalBFF;
+using UShell.DemoApp.DepotManagement;
 using UShell.DemoApp.DepotManagement.Persistence;
 using UShell.DemoApp.Todo.Persistence;
 
@@ -8,6 +9,10 @@ IConfiguration config = builder.Configuration;
 string depotConnectionString = config.GetConnectionString("DepotManagement");
 if (!string.IsNullOrWhiteSpace(depotConnectionString)) {
   DepotManagementDbContext.ConnectionString = depotConnectionString;
+}
+string documentsDirectory = config.GetValue<string>("DepotManagement:DocumentsDirectory");
+if (!string.IsNullOrWhiteSpace(documentsDirectory)) {
+  DepotManagementModuleProvider.DocumentsDirectory = documentsDirectory;
 }
 string todoConnectionString = config.GetConnectionString("Todo");
 if (!string.IsNullOrWhiteSpace(todoConnectionString)) {

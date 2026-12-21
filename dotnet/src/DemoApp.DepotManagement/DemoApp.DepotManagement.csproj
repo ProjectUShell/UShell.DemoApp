@@ -29,6 +29,8 @@
     <PackageReference Include="FUSE-fx.EntityAnnotations" Version="4.3.0" />
     <PackageReference Include="FUSE-fx.ModelDescription" Version="2.1.0" />
     <PackageReference Include="FUSE-fx.RepositoryContract" Version="3.0.2" />
+    <!-- contents of documents: files behind the abstraction IAfsRepository (folder, FTP, Git, OneDrive, ...) -->
+    <PackageReference Include="KornSW.AbstractFileSystem.Common" Version="2.5.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">

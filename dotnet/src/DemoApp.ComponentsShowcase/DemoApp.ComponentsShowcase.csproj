@@ -18,6 +18,7 @@
 
   <ItemGroup>
     <Compile Include="..\Shared\ModuleJsonLoader.cs" Link="Infrastructure\ModuleJsonLoader.cs" />
+    <Compile Include="..\Shared\PrimaryUiTokenSourceBinder.cs" Link="Infrastructure\PrimaryUiTokenSourceBinder.cs" />
   </ItemGroup>
 
   <ItemGroup>

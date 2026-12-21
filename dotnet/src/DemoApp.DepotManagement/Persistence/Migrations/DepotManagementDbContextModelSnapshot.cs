@@ -17,7 +17,7 @@ namespace UShell.DemoApp.DepotManagement.Persistence.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "10.0.9")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -304,6 +304,47 @@ namespace UShell.DemoApp.DepotManagement.Persistence.Migrations
                     b.ToTable("People");
                 });
 
+            modelBuilder.Entity("UShell.DemoApp.DepotManagement.Model.PersonDocument", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Category")
+                        .HasColumnType("int");
+
+                    b.Property<string>("ContentType")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
+
+                    b.Property<string>("FileKey")
+                        .IsRequired()
+                        .HasMaxLength(400)
+                        .HasColumnType("nvarchar(400)");
+
+                    b.Property<string>("FileName")
+                        .IsRequired()
+                        .HasMaxLength(250)
+                        .HasColumnType("nvarchar(250)");
+
+                    b.Property<long>("FileSize")
+                        .HasColumnType("bigint");
+
+                    b.Property<int>("PersonId")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("UploadedAt")
+                        .HasColumnType("datetime2");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonId");
+
+                    b.ToTable("PersonDocuments");
+                });
+
             modelBuilder.Entity("UShell.DemoApp.DepotManagement.Model.Account", b =>
                 {
                     b.HasOne("UShell.DemoApp.DepotManagement.Model.Person", "Person")
@@ -400,6 +441,17 @@ namespace UShell.DemoApp.DepotManagement.Persistence.Migrations
                     b.Navigation("Nationality");
                 });
 
+            modelBuilder.Entity("UShell.DemoApp.DepotManagement.Model.PersonDocument", b =>
+                {
+                    b.HasOne("UShell.DemoApp.DepotManagement.Model.Person", "Person")
+                        .WithMany("Documents")
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Person");
+                });
+
             modelBuilder.Entity("UShell.DemoApp.DepotManagement.Model.Account", b =>
                 {
                     b.Navigation("CashTransactions");
@@ -422,6 +474,8 @@ namespace UShell.DemoApp.DepotManagement.Persistence.Migrations
                     b.Navigation("Addresses");
 
                     b.Navigation("Depots");
+
+                    b.Navigation("Documents");
 
                     b.Navigation("InsuranceContracts");
                 });

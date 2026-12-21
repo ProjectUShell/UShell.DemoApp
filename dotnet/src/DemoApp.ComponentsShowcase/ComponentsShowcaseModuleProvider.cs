@@ -26,6 +26,8 @@ namespace UShell.DemoApp.ComponentsShowcase {
       ModuleDescription moduleDesc = ModuleJsonLoader.LoadEmbedded(
         Assembly.GetExecutingAssembly(), $"{EmbeddedNamespace}.module.json", ModuleScopingKey
       );
+      // this page calls a service of the depot module and needs to know which token to send
+      PrimaryUiTokenSourceBinder.BindUsecases(moduleDesc, "showcase.DocumentsPage");
       registrar.RegisterModule(moduleDesc);
 
       // serves the embedded files below 'showcase/ui/' (and replaces '_PUBLIC_PATH_' in them)

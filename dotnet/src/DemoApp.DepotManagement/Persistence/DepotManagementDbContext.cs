@@ -29,6 +29,16 @@ namespace UShell.DemoApp.DepotManagement.Persistence {
     public DbSet<FundsTransaction> FundsTransactions { get; set; }
     public DbSet<InsuranceContract> InsuranceContracts { get; set; }
     public DbSet<InsurancePolicy> InsurancePolicies { get; set; }
+    public DbSet<PersonDocument> PersonDocuments { get; set; }
+
+    public override int SaveChanges(bool acceptAllChangesOnSuccess) {
+      foreach (var entry in this.ChangeTracker.Entries<PersonDocument>()) {
+        if (entry.State == EntityState.Added) {
+          entry.Entity.UploadedAt = DateTime.UtcNow;
+        }
+      }
+      return base.SaveChanges(acceptAllChangesOnSuccess);
+    }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder) {
       if (!optionsBuilder.IsConfigured) {
@@ -56,6 +66,10 @@ namespace UShell.DemoApp.DepotManagement.Persistence {
       modelBuilder.Entity<FundsTransaction>().Property(t => t.PricePerShare).HasPrecision(18, 4);
       modelBuilder.Entity<InsurancePolicy>().Property(p => p.SumInsured).HasPrecision(18, 2);
       modelBuilder.Entity<InsurancePolicy>().Property(p => p.MonthlyPremium).HasPrecision(18, 2);
+
+      // the database does not keep the kind: without it the browser would take UTC as local time
+      modelBuilder.Entity<PersonDocument>().Property(d => d.UploadedAt)
+        .HasConversion(v => v, v => DateTime.SpecifyKind(v, DateTimeKind.Utc));
 
     }
 

@@ -31,7 +31,7 @@ js/
 
 | Module | Key | Content |
 |---|---|---|
-| Depot Management (this repo) | `depot` | People, addresses, accounts, cash transactions, depots, funds, fund transactions, insurance contracts and policies. EF Core on LocalDB, exposed as FUSE repositories, UI purely declarative with the built-in `guifad` widget. |
+| Depot Management (this repo) | `depot` | People, addresses, accounts, cash transactions, depots, funds, fund transactions, insurance contracts and policies. EF Core on LocalDB, exposed as FUSE repositories, UI purely declarative with the built-in `guifad` widget. Documents of people: records in LocalDB, contents as files behind `IAfsRepository` (`depot/api/v1/files`) in `%LocalAppData%\UShellDemo\Documents` (setting `DepotManagement:DocumentsDirectory`). |
 | To-Do (this repo) | `todo` | A module with its **own React widget** ("My Tasks"): reads/writes through the FUSE datasource of the shell, calls its own UJMW service (`ITodoService`: summary, complete all, delete completed), keeps its filter in the use case state and fires a command ("Open as table" -> `guifad` use case on the same entity). EF Core on LocalDB. |
 | Components Showcase (this repo) | `showcase` | All ushell-common-components on four pages (inputs, navigation/layout, overlays/feedback, data/tables incl. guifad on local data). Imports only from the package root and uses the CommonComponents instance of the shell. |
 | User Management (NuGet `UniversalBFF.OobModules.UserManagement`) | `oob-usrmgmt` | Local logon, OAuth facade, users, roles, tenants, sign-in providers. |

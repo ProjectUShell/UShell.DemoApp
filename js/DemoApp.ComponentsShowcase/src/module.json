@@ -83,6 +83,14 @@
       "iconKey": "list-checks",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Wizard"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-documents",
+      "commandType": "activate-workspace",
+      "label": "Files & Documents",
+      "iconKey": "files",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Documents"
     }
   ],
   "workspaces": [
@@ -145,6 +153,12 @@
       "workspaceTitle": "Wizard",
       "iconName": "list-checks",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Documents",
+      "workspaceTitle": "Files & Documents",
+      "iconName": "files",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -187,6 +201,10 @@
     {
       "targetWorkspaceKey": "showcase.Wizard",
       "usecaseKey": "showcase.WizardPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Documents",
+      "usecaseKey": "showcase.DocumentsPage"
     }
   ],
   "usecases": [
@@ -268,6 +286,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "wizard"
+      }
+    },
+    {
+      "usecaseKey": "showcase.DocumentsPage",
+      "title": "Files & Documents",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "documents"
       }
     }
   ]
