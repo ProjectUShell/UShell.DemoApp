@@ -79,7 +79,7 @@ const DocumentsPage: React.FC<ShowcasePageProps> = ({ host, state }) => {
         <Section
           title='File explorer'
           components={['AfsExplorer']}
-          description='The same repository without database, below the folder "Shared". Drag a file by its name to a folder or use "Move to…".'
+          description='The same repository without database, below the folder "Shared". Several files and folders at once, with the mouse, the menu or the keyboard.'
         >
           <AfsExplorer
             aria-label='Shared files'
