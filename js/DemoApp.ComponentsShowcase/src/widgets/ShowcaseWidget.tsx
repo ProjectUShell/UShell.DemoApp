@@ -6,6 +6,7 @@ import OverlaysPage from '../pages/OverlaysPage'
 import DataPage from '../pages/DataPage'
 import ThemePage from '../pages/ThemePage'
 import BindingPage from '../pages/BindingPage'
+import ChartsPage from '../pages/ChartsPage'
 import '../showcase.css'
 
 const pages: { [key: string]: React.FC<{ host?: IWidgetHost }> } = {
@@ -15,6 +16,7 @@ const pages: { [key: string]: React.FC<{ host?: IWidgetHost }> } = {
   data: DataPage,
   theme: ThemePage,
   binding: BindingPage,
+  charts: ChartsPage,
 }
 
 /**
