@@ -26,6 +26,14 @@
 
   "commands": [
     {
+      "uniqueCommandKey": "depot.nav-start",
+      "commandType": "activate-workspace",
+      "label": "Start",
+      "iconKey": "fa-house",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Start"
+    },
+    {
       "uniqueCommandKey": "depot.nav-customers",
       "commandType": "activate-workspace",
       "label": "Customers",
@@ -192,6 +200,22 @@
       "iconKey": "fa-upload",
       "targetWorkspaceKey": "depot.CustomerDesk",
       "targetUsecaseKey": "depot.PersonImport"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-help",
+      "commandType": "activate-workspace",
+      "label": "Help",
+      "iconKey": "fa-circle-question",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Help"
+    },
+    {
+      "uniqueCommandKey": "depot.nav-api",
+      "commandType": "activate-workspace",
+      "label": "API of the server",
+      "iconKey": "fa-globe",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Api"
     }
   ],
 
@@ -206,7 +230,10 @@
     { "workspaceKey": "depot.ContractTimeline", "workspaceTitle": "Contract Timeline", "iconName": "fa-clock", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.Dashboard", "workspaceTitle": "Dashboard", "iconName": "fa-gauge", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.Reports", "workspaceTitle": "Reports", "iconName": "fa-chart-bar", "workspaceAppearance": "default" },
-    { "workspaceKey": "depot.Files", "workspaceTitle": "Files", "iconName": "fa-folder", "workspaceAppearance": "default" }
+    { "workspaceKey": "depot.Files", "workspaceTitle": "Files", "iconName": "fa-folder", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Start", "workspaceTitle": "Start", "iconName": "fa-house", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Help", "workspaceTitle": "Help", "iconName": "fa-circle-question", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Api", "workspaceTitle": "API of the server", "iconName": "fa-globe", "workspaceAppearance": "default" }
   ],
 
   "staticUsecaseAssignments": [
@@ -222,7 +249,10 @@
     { "targetWorkspaceKey": "depot.ContractTimeline", "usecaseKey": "depot.ContractTimelineView" },
     { "targetWorkspaceKey": "depot.Dashboard", "usecaseKey": "depot.DashboardView" },
     { "targetWorkspaceKey": "depot.Reports", "usecaseKey": "depot.TransactionReports" },
-    { "targetWorkspaceKey": "depot.Files", "usecaseKey": "depot.SharedFiles" }
+    { "targetWorkspaceKey": "depot.Files", "usecaseKey": "depot.SharedFiles" },
+    { "targetWorkspaceKey": "depot.Start", "usecaseKey": "depot.StartPage" },
+    { "targetWorkspaceKey": "depot.Help", "usecaseKey": "depot.HelpText" },
+    { "targetWorkspaceKey": "depot.Api", "usecaseKey": "depot.ApiPage" }
   ],
 
   "usecases": [
@@ -1295,6 +1325,135 @@
         "rootLabel": "Shared",
         "accept": ".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.docx,.xlsx",
         "maxSizeMb": 25
+      }
+    },
+    {
+      "usecaseKey": "depot.StartPage",
+      "title": "Start",
+      "widgetClass": "start-page",
+      "unitOfWorkDefaults": {
+        "title": "Depot Management",
+        "tiles": [
+          {
+            "title": "Customers",
+            "description": "Search and edit",
+            "icon": "fa-users",
+            "group": "Every day",
+            "command": "depot.nav-customer-file",
+            "entityName": "Person"
+          },
+          {
+            "title": "New customer",
+            "description": "Step by step",
+            "icon": "fa-user-plus",
+            "group": "Every day",
+            "command": "depot.start-new-customer"
+          },
+          {
+            "title": "Large transactions",
+            "description": "Over 2,500",
+            "icon": "fa-building-columns",
+            "group": "Every day",
+            "command": "depot.show-transactions",
+            "entityName": "CashTransaction",
+            "filter": {
+              "matchAll": true,
+              "predicates": [
+                {
+                  "fieldName": "Amount",
+                  "operator": ">",
+                  "valueSerialized": "2500"
+                }
+              ]
+            }
+          },
+          {
+            "title": "Insurance contracts",
+            "description": "Start and end",
+            "icon": "fa-shield-halved",
+            "group": "Every day",
+            "command": "depot.nav-contract-timeline",
+            "entityName": "InsuranceContract"
+          },
+          {
+            "title": "Dashboard",
+            "description": "Key figures and charts",
+            "icon": "fa-gauge",
+            "group": "Evaluate",
+            "command": "depot.nav-dashboard"
+          },
+          {
+            "title": "Reports",
+            "description": "Own reports",
+            "icon": "fa-chart-bar",
+            "group": "Evaluate",
+            "command": "depot.nav-reports"
+          },
+          {
+            "title": "Import customers",
+            "description": "CSV or Excel",
+            "icon": "fa-upload",
+            "group": "More",
+            "command": "depot.start-import"
+          },
+          {
+            "title": "Files",
+            "description": "For everybody",
+            "icon": "fa-folder",
+            "group": "More",
+            "command": "depot.nav-files"
+          },
+          {
+            "title": "Help",
+            "description": "First steps",
+            "icon": "fa-circle-question",
+            "group": "More",
+            "command": "depot.nav-help"
+          }
+        ]
+      }
+    },
+    {
+      "usecaseKey": "depot.HelpText",
+      "title": "Help",
+      "widgetClass": "text",
+      "unitOfWorkDefaults": {
+        "showContents": true,
+        "text": [
+          "# First steps",
+          "",
+          "This demo manages **customers** with their accounts, depots and insurance contracts. Everything in the menu \"Depot Management\" is described in a `module.json`; there is no own widget.",
+          "",
+          "## Create customers",
+          "",
+          "- One: [New customer](command:depot.start-new-customer)",
+          "- Many: [Import customers](command:depot.start-import) from CSV or Excel",
+          "",
+          "## Work with a customer",
+          "",
+          "1. Open the [Customer File](command:depot.nav-customer-file).",
+          "2. Select a customer in the list.",
+          "3. The tabs show accounts, addresses, depots and documents.",
+          "",
+          "## Evaluate",
+          "",
+          "| Question | Page |",
+          "|---|---|",
+          "| How are we doing? | [Dashboard](command:depot.nav-dashboard) |",
+          "| How much per counterparty? | [Reports](command:depot.nav-reports) |",
+          "| Which contracts end soon? | [Contract Timeline](command:depot.nav-contract-timeline) |",
+          "",
+          "> The data are only examples. They come from the local database of the demo."
+        ]
+      }
+    },
+    {
+      "usecaseKey": "depot.ApiPage",
+      "title": "API of the server",
+      "widgetClass": "web-page",
+      "unitOfWorkDefaults": {
+        "url": "/docs/index.html",
+        "showToolbar": true
       }
     }
   ]
