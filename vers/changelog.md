@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - Showcase page "Wizard": hiring example with its progress in the unit of work, new person of the depot module, stepper
  - Showcase page "Inputs & Selection": business inputs (amount, percent, IBAN, tax ID, period, month, time, duration)
 
  - Showcase page "Theme": the icon set and an icon registered by the module

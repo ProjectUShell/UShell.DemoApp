@@ -75,6 +75,14 @@
       "iconKey": "fa-table-columns",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Boards"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-wizard",
+      "commandType": "activate-workspace",
+      "label": "Wizard",
+      "iconKey": "list-checks",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Wizard"
     }
   ],
   "workspaces": [
@@ -131,6 +139,12 @@
       "workspaceTitle": "Boards",
       "iconName": "fa-table-columns",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Wizard",
+      "workspaceTitle": "Wizard",
+      "iconName": "list-checks",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -169,6 +183,10 @@
     {
       "targetWorkspaceKey": "showcase.Boards",
       "usecaseKey": "showcase.BoardsPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Wizard",
+      "usecaseKey": "showcase.WizardPage"
     }
   ],
   "usecases": [
@@ -242,6 +260,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "boards"
+      }
+    },
+    {
+      "usecaseKey": "showcase.WizardPage",
+      "title": "Wizard",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "wizard"
       }
     }
   ]
