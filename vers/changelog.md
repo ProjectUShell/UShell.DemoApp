@@ -8,6 +8,8 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: depot module: "New customer" (assistant), "Import customers", "Files" (file explorer) and the documents of a customer in "Customer File", all with standard modules only
+ - New Feature: depot module: the files endpoint is declared in `services` of the `module.json` (`depot.files`); `PrimaryUiTokenSourceBinder.BindServices` adds the token of the logon
  - New Feature: depot module: "Dashboard" (key figures, charts, latest transactions; a click shows the transactions) and "Reports" over the transactions, both with standard modules only
  - New Feature: standard modules in the menu: "Customer File" (list with detail) and "Contract Timeline" in the depot module, "Board" and "Calendar" in the to-do module
  - New Feature: "Customer Desk" in the depot module: standard modules table, form and guifad, connected by commands (double click opens a tab, accounts of the selected customer, nation in a modal)

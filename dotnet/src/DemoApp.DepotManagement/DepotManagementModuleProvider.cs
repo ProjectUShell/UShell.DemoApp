@@ -97,6 +97,7 @@ namespace UShell.DemoApp.DepotManagement {
         Assembly.GetExecutingAssembly(), "UShell.DemoApp.DepotManagement.module.json", ModuleScopingKey
       );
       PrimaryUiTokenSourceBinder.BindDatastores(moduleDesc);
+      PrimaryUiTokenSourceBinder.BindServices(moduleDesc);
       registrar.RegisterModule(moduleDesc);
     }
 

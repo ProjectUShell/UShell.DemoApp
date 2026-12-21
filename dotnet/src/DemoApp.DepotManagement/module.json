@@ -14,6 +14,16 @@
     }
   ],
 
+  "services": [
+    {
+      "serviceName": "depot.files",
+      "providerClass": "proxy",
+      "providerArguments": {
+        "url": "api/v1/files"
+      }
+    }
+  ],
+
   "commands": [
     {
       "uniqueCommandKey": "depot.nav-customers",
@@ -156,7 +166,33 @@
     { "uniqueCommandKey": "depot.nav-contract-timeline", "commandType": "activate-workspace", "label": "Contract Timeline", "iconKey": "fa-clock", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.ContractTimeline" },
     { "uniqueCommandKey": "depot.nav-dashboard", "commandType": "activate-workspace", "label": "Dashboard", "iconKey": "fa-gauge", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.Dashboard" },
     { "uniqueCommandKey": "depot.nav-reports", "commandType": "activate-workspace", "label": "Reports", "iconKey": "fa-chart-bar", "menuFolder": "Depot Management", "targetWorkspaceKey": "depot.Reports" },
-    { "uniqueCommandKey": "depot.show-transactions", "commandType": "start-usecase", "label": "Show transactions", "menuFolder": "", "targetWorkspaceKey": "depot.Dashboard", "targetUsecaseKey": "depot.TransactionTable", "initUnitOfWork": {"mapDynamic": [{"use": "commandArgs://filter", "for": "filter"}, {"use": "commandArgs://label", "for": "origin"}]} }
+    { "uniqueCommandKey": "depot.show-transactions", "commandType": "start-usecase", "label": "Show transactions", "menuFolder": "", "targetWorkspaceKey": "depot.Dashboard", "targetUsecaseKey": "depot.TransactionTable", "initUnitOfWork": {"mapDynamic": [{"use": "commandArgs://filter", "for": "filter"}, {"use": "commandArgs://label", "for": "origin"}]} },
+    {
+      "uniqueCommandKey": "depot.nav-files",
+      "commandType": "activate-workspace",
+      "label": "Files",
+      "iconKey": "fa-folder",
+      "menuFolder": "Depot Management",
+      "targetWorkspaceKey": "depot.Files"
+    },
+    {
+      "uniqueCommandKey": "depot.start-new-customer",
+      "commandType": "start-usecase",
+      "label": "New customer",
+      "menuFolder": "Depot Management",
+      "iconKey": "fa-user-plus",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.NewCustomer"
+    },
+    {
+      "uniqueCommandKey": "depot.start-import",
+      "commandType": "start-usecase",
+      "label": "Import customers",
+      "menuFolder": "Depot Management",
+      "iconKey": "fa-upload",
+      "targetWorkspaceKey": "depot.CustomerDesk",
+      "targetUsecaseKey": "depot.PersonImport"
+    }
   ],
 
   "workspaces": [
@@ -169,7 +205,8 @@
     { "workspaceKey": "depot.CustomerFile", "workspaceTitle": "Customer File", "iconName": "fa-address-card", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.ContractTimeline", "workspaceTitle": "Contract Timeline", "iconName": "fa-clock", "workspaceAppearance": "default" },
     { "workspaceKey": "depot.Dashboard", "workspaceTitle": "Dashboard", "iconName": "fa-gauge", "workspaceAppearance": "default" },
-    { "workspaceKey": "depot.Reports", "workspaceTitle": "Reports", "iconName": "fa-chart-bar", "workspaceAppearance": "default" }
+    { "workspaceKey": "depot.Reports", "workspaceTitle": "Reports", "iconName": "fa-chart-bar", "workspaceAppearance": "default" },
+    { "workspaceKey": "depot.Files", "workspaceTitle": "Files", "iconName": "fa-folder", "workspaceAppearance": "default" }
   ],
 
   "staticUsecaseAssignments": [
@@ -184,7 +221,8 @@
     { "targetWorkspaceKey": "depot.CustomerFile", "usecaseKey": "depot.CustomerFileView" },
     { "targetWorkspaceKey": "depot.ContractTimeline", "usecaseKey": "depot.ContractTimelineView" },
     { "targetWorkspaceKey": "depot.Dashboard", "usecaseKey": "depot.DashboardView" },
-    { "targetWorkspaceKey": "depot.Reports", "usecaseKey": "depot.TransactionReports" }
+    { "targetWorkspaceKey": "depot.Reports", "usecaseKey": "depot.TransactionReports" },
+    { "targetWorkspaceKey": "depot.Files", "usecaseKey": "depot.SharedFiles" }
   ],
 
   "usecases": [
@@ -774,6 +812,18 @@
               "entityName": "Depot",
               "showSearch": false
             }
+          },
+          {
+            "title": "Documents",
+            "widgetClass": "documents",
+            "keyField": "PersonId",
+            "unitOfWorkDefaults": {
+              "entityName": "PersonDocument",
+              "fileService": "depot.files",
+              "accept": ".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.docx,.xlsx",
+              "maxSizeMb": 25,
+              "duplicates": "rename"
+            }
           }
         ]
       }
@@ -1077,6 +1127,174 @@
             "limit": 10
           }
         ]
+      }
+    },
+    {
+      "usecaseKey": "depot.NewCustomer",
+      "title": "New customer",
+      "iconName": "fa-user-plus",
+      "widgetClass": "wizard",
+      "unitOfWorkDefaults": {
+        "entityName": "Person",
+        "steps": [
+          {
+            "title": "Person",
+            "fields": [
+              "FirstName",
+              "LastName",
+              "DateOfBirth",
+              "NationalityId"
+            ]
+          },
+          {
+            "title": "Contact",
+            "description": "Can be added later as well.",
+            "fields": [
+              "Email",
+              "PhoneNumber"
+            ],
+            "optional": true
+          },
+          {
+            "title": "Check",
+            "summary": true
+          }
+        ],
+        "closeAfterSave": true,
+        "events": {
+          "saved": "depot.open-person"
+        },
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Person",
+              "displayLabel": "Person",
+              "displayLabelPlural": "People",
+              "identityLabelPattern": "{FirstName} {LastName}",
+              "fieldLayouts": [
+                {
+                  "fieldName": "FirstName",
+                  "displayLabel": "First Name",
+                  "required": true
+                },
+                {
+                  "fieldName": "LastName",
+                  "displayLabel": "Last Name",
+                  "required": true
+                },
+                {
+                  "fieldName": "DateOfBirth",
+                  "displayLabel": "Date of Birth",
+                  "required": true,
+                  "showTimePortion": false
+                },
+                {
+                  "fieldName": "Email",
+                  "displayLabel": "E-Mail"
+                },
+                {
+                  "fieldName": "PhoneNumber",
+                  "displayLabel": "Phone"
+                },
+                {
+                  "fieldName": "NationalityId",
+                  "displayLabel": "Nationality",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.PersonImport",
+      "title": "Import customers",
+      "iconName": "fa-upload",
+      "widgetClass": "import",
+      "unitOfWorkDefaults": {
+        "entityName": "Person",
+        "allowUpdate": true,
+        "keyFields": [
+          "LastName",
+          "FirstName",
+          "DateOfBirth"
+        ],
+        "columnNames": [
+          {
+            "field": "LastName",
+            "names": [
+              "Surname",
+              "Nachname"
+            ]
+          },
+          {
+            "field": "FirstName",
+            "names": [
+              "Vorname"
+            ]
+          },
+          {
+            "field": "DateOfBirth",
+            "names": [
+              "Birthday",
+              "Geburtsdatum"
+            ]
+          }
+        ],
+        "layoutDescription": {
+          "entityLayouts": [
+            {
+              "entityName": "Person",
+              "displayLabel": "Person",
+              "displayLabelPlural": "People",
+              "identityLabelPattern": "{FirstName} {LastName}",
+              "fieldLayouts": [
+                {
+                  "fieldName": "FirstName",
+                  "displayLabel": "First Name",
+                  "required": true
+                },
+                {
+                  "fieldName": "LastName",
+                  "displayLabel": "Last Name",
+                  "required": true
+                },
+                {
+                  "fieldName": "DateOfBirth",
+                  "displayLabel": "Date of Birth",
+                  "required": true,
+                  "showTimePortion": false
+                },
+                {
+                  "fieldName": "Email",
+                  "displayLabel": "E-Mail"
+                },
+                {
+                  "fieldName": "PhoneNumber",
+                  "displayLabel": "Phone"
+                },
+                {
+                  "fieldName": "NationalityId",
+                  "displayLabel": "Nationality",
+                  "required": true
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "usecaseKey": "depot.SharedFiles",
+      "title": "Files",
+      "widgetClass": "files",
+      "unitOfWorkDefaults": {
+        "fileService": "depot.files",
+        "directory": "Shared",
+        "rootLabel": "Shared",
+        "accept": ".pdf,.png,.jpg,.jpeg,.gif,.webp,.txt,.csv,.docx,.xlsx",
+        "maxSizeMb": 25
       }
     }
   ]

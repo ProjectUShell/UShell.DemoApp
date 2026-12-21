@@ -40,12 +40,28 @@ namespace UShell.DemoApp {
     }
 
     /// <summary>
+    /// The same for the services of the module description, which the widgets get by
+    /// 'widgetHost.getServiceByName' (e.g. the standard modules "documents" and "files").
+    /// </summary>
+    public static void BindServices(ModuleDescription moduleDesc) {
+      string tokenSourceId = TryResolvePrimaryUiTokenSourceId();
+      if (tokenSourceId == null) {
+        return;
+      }
+      foreach (ServiceDescription service in moduleDesc.Services ?? Enumerable.Empty<ServiceDescription>()) {
+        if (!service.ProviderArguments.TryGetValue("tokenSourceUid", out string current) || string.IsNullOrWhiteSpace(current)) {
+          service.ProviderArguments["tokenSourceUid"] = tokenSourceId;
+        }
+      }
+    }
+
+    /// <summary>
     /// Puts the token source id into the UnitOfWork defaults of the given use cases (key 'tokenSourceUid'),
     /// for widgets that call module services (UJMW) themselves via 'widgetHost.createServiceProxy'.
     /// </summary>
     /// <remarks>
-    /// WORKAROUND: 'IWidgetHost.getServiceByName' is not implemented by the shell yet, so a widget has
-    /// no other way to learn which token its service calls need.
+    /// WORKAROUND from the time before 'IWidgetHost.getServiceByName'. New modules declare 'services' in the
+    /// module description instead, see <see cref="BindServices"/>.
     /// </remarks>
     public static void BindUsecases(ModuleDescription moduleDesc, params string[] usecaseKeys) {
       string tokenSourceId = TryResolvePrimaryUiTokenSourceId();
