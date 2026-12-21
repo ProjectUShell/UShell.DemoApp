@@ -59,6 +59,14 @@
       "iconKey": "fa-chart-bar",
       "menuFolder": "Components Showcase",
       "targetWorkspaceKey": "showcase.Charts"
+    },
+    {
+      "uniqueCommandKey": "showcase.nav-reports",
+      "commandType": "activate-workspace",
+      "label": "Reports",
+      "iconKey": "fa-chart-line",
+      "menuFolder": "Components Showcase",
+      "targetWorkspaceKey": "showcase.Reports"
     }
   ],
   "workspaces": [
@@ -103,6 +111,12 @@
       "workspaceTitle": "Charts",
       "iconName": "fa-chart-bar",
       "workspaceAppearance": "default"
+    },
+    {
+      "workspaceKey": "showcase.Reports",
+      "workspaceTitle": "Reports",
+      "iconName": "fa-chart-line",
+      "workspaceAppearance": "default"
     }
   ],
   "staticUsecaseAssignments": [
@@ -133,6 +147,10 @@
     {
       "targetWorkspaceKey": "showcase.Charts",
       "usecaseKey": "showcase.ChartsPage"
+    },
+    {
+      "targetWorkspaceKey": "showcase.Reports",
+      "usecaseKey": "showcase.ReportsPage"
     }
   ],
   "usecases": [
@@ -190,6 +208,14 @@
       "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
       "unitOfWorkDefaults": {
         "page": "charts"
+      }
+    },
+    {
+      "usecaseKey": "showcase.ReportsPage",
+      "title": "Reports",
+      "widgetClass": "{\"scope\":\"demoShowcase\",\"module\":\"./ShowcaseWidget\",\"url\":\"ui/remoteEntry.js\"}",
+      "unitOfWorkDefaults": {
+        "page": "reports"
       }
     }
   ]
