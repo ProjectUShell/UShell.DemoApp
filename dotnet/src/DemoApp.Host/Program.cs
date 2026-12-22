@@ -40,7 +40,13 @@ WebApplication app = builder.Build();
 
 app.UseDefaultFiles();
 
-// look and page template of the portfolio (see PortfolioCiDescription)
+// the descriptions the designer edits, delivered as they are on the disk (see DescriptionsFolder)
+string descriptionsFolder = Path.Combine(
+  builder.Environment.ContentRootPath, config.GetValue<string>("Descriptions:Folder") ?? "Descriptions"
+);
+app.UseDescriptionsFolder(descriptionsFolder);
+
+// look and page template of portfolios that are not in the folder (see PortfolioCiDescription)
 app.UsePortfolioCiDescription(AppContext.BaseDirectory);
 
 UniversalBFF.Program.RunApplication(app, config, app.Services, app.Environment, app.Lifetime);

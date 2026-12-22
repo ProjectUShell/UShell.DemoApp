@@ -25,7 +25,10 @@
   </Target>
 
   <ItemGroup>
-    <!-- product definitions (FileBasedProductDefinitionProvider reads '*.portfolio.json' from the output dir) -->
+    <!-- product definitions (FileBasedProductDefinitionProvider reads '*.portfolio.json' from the output dir
+         at the start; at runtime DescriptionsFolder delivers the files of the folder as they are) -->
+    <Content Update="Descriptions\*.portfolio.json" CopyToOutputDirectory="PreserveNewest" TargetPath="%(Filename)%(Extension)" />
+    <Content Update="Descriptions\**" CopyToPublishDirectory="PreserveNewest" />
     <None Update="*.portfolio.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- look and page template of a product ('ciDescriptionUrl' of the portfolio) -->
     <None Update="*.ci.json" CopyToOutputDirectory="PreserveNewest" />

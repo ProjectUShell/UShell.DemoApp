@@ -19,7 +19,9 @@ dotnet/
   dotnet-tools.json                local tools (dotnet-ef)
   src/
     DemoApp.Host/                  ASP.NET Core host = UniversalBFF, nothing else
-      default.portfolio.json       product definition (title, landing workspace, enabled modules)
+      Descriptions/                portfolios, module and CI descriptions the designer edits (delivered as they are)
+        default.portfolio.json     product definition (title, landing workspace, enabled modules)
+        default.ci.json            look and page template of the product
     DemoApp.DepotManagement/       module "depot": FUSE backend + declarative module.json
     DemoApp.Todo/                  module "todo": FUSE backend + own UJMW service, embeds the web bundle below
     DemoApp.ComponentsShowcase/    module "showcase": embeds the web bundle below
@@ -133,5 +135,12 @@ See the remarks in `Infrastructure/`:
 - `ModuleJsonLoader`: JToken normalization and module-relative datastore URLs (same code as in the User Management module).
 - `PrimaryUiTokenSourceBinder`: a module has no official way to bind its datastores (and its own services) to the primary UI logon token (UShell backlog UB-25).
 - `IDepotSchemaProvider` / `ITodoSchemaProvider`: UniversalBFF registers UJMW services as singleton per contract type, so two modules with `ISchemaProvider` would both answer with the schema registered last; each module uses its own contract.
-- `DemoApp.Host`, `PortfolioCiDescription`: UniversalBFF drops `ciDescriptionUrl` of the portfolio file; the middleware adds it and delivers `*.ci.json`.
+- `DemoApp.Host`, `DescriptionsFolder`: UniversalBFF reads the portfolio files once at the start, keeps only title, logos,
+  modules and landing workspace, delivers `default` for every name and lists one portfolio. The middleware delivers the
+  files of `Descriptions/` (setting `Descriptions:Folder`) on every request: `/{name}.portfolio.json` (with the sign-in
+  the server adds; module names become `{name}/module.json`), `/portfolioindex.json` (all portfolios of the folder,
+  tags from `portfolioTags`), module and CI descriptions and pictures. The build still copies the portfolios to the
+  output directory, UniversalBFF needs `default.portfolio.json` there at the start.
+- `DemoApp.Host`, `PortfolioCiDescription`: the same for `*.portfolio.json` / `*.ci.json` directly in the output directory
+  (portfolios outside of `Descriptions/`).
 - `DemoApp.Host`: `BffStartupArgs.CreateDefault` is internal, the swagger setup needs the XML docs of all packages in the output directory, and `SmartStandards.Logging.Centralized` must be referenced directly (version pin in the `UniversalBFF.AspHost` 1.1.1 nuspec).
