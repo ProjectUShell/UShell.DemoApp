@@ -8,6 +8,7 @@ This files contains a version history including all changes relevant for semanti
 
 ## Upcoming Changes
 
+ - New Feature: the demo host serves the U-Shell designer at `/designer/` (build: `build-designer.ps1`) with its file interface on the descriptions folder; saved descriptions are used by the shell at once
  - New Feature: the descriptions of the demo live in `DemoApp.Host/Descriptions` and are delivered as they are on the disk on every request (`DescriptionsFolder`): saved changes count at once, `/portfolioindex.json` lists all portfolios of the folder
  - New Feature: users of the demo may choose the page template in the settings (`allowTemplateChange`)
  - New Feature: icons for the areas in `default.ci.json`

@@ -64,6 +64,19 @@ digits of the `SubjectId` followed by the 4-character salt shown in brackets in 
 of table `sec.LocalCredentials` (database `UserManagementDbContext`). Example: SubjectId
 `2100649549919072334`, DisplayName `Admin (augq)` -> password `2100augq`.
 
+## Design portfolios and modules (designer)
+
+The demo host serves the U-Shell designer at <http://localhost:5300/designer/> (only for this machine). It edits
+the descriptions in `dotnet/src/DemoApp.Host/Descriptions`; what it saves, the shell of the demo uses with the next
+request (no restart, see `DescriptionsFolder`).
+
+```powershell
+.\build-designer.ps1        # builds ../UShell.ReactFrontend/ushell-designer into DemoApp.Host/designer-dist (not in git)
+```
+
+The live preview of the designer is the local shell (`npm start` in `UShell.ReactFrontend/ushell-ts`, port 3000):
+the shell bundle of the NuGet package has no preview mode yet.
+
 ## Develop the U-Shell frontend against the demo
 
 The demo host serves the released shell bundle (NuGet `UShell.FrontendBundle`). To work on the
@@ -141,6 +154,9 @@ See the remarks in `Infrastructure/`:
   the server adds; module names become `{name}/module.json`), `/portfolioindex.json` (all portfolios of the folder,
   tags from `portfolioTags`), module and CI descriptions and pictures. The build still copies the portfolios to the
   output directory, UniversalBFF needs `default.portfolio.json` there at the start.
+- `DemoApp.Host`, `DesignerHosting`: the designer below `/designer/` with the file interface of its dev server
+  (`/designer/api/files`, `/designer/api/pictures`) on the descriptions folder; only from the loopback address,
+  changes need the header `X-UShell-Designer`; deleted files move to `Descriptions/.trash`. Later part of the BFF.
 - `DemoApp.Host`, `PortfolioCiDescription`: the same for `*.portfolio.json` / `*.ci.json` directly in the output directory
   (portfolios outside of `Descriptions/`).
 - `DemoApp.Host`: `BffStartupArgs.CreateDefault` is internal, the swagger setup needs the XML docs of all packages in the output directory, and `SmartStandards.Logging.Centralized` must be referenced directly (version pin in the `UniversalBFF.AspHost` 1.1.1 nuspec).

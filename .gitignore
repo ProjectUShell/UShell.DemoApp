@@ -245,3 +245,8 @@ ModelManifest.xml
 .fake/
 
 /(Vendor)/NuGet/
+
+# build of the designer, copied by build-designer.ps1
+designer-dist/
+# deleted descriptions of the designer
+.trash/

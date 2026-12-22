@@ -46,6 +46,12 @@ string descriptionsFolder = Path.Combine(
 );
 app.UseDescriptionsFolder(descriptionsFolder);
 
+// the designer below /designer/, editing that folder (build: build-designer.ps1, see DesignerHosting)
+string designerDist = Path.Combine(
+  builder.Environment.ContentRootPath, config.GetValue<string>("Designer:DistFolder") ?? "designer-dist"
+);
+app.UseDesigner(descriptionsFolder, designerDist);
+
 // look and page template of portfolios that are not in the folder (see PortfolioCiDescription)
 app.UsePortfolioCiDescription(AppContext.BaseDirectory);
 

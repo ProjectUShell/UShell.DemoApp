@@ -29,6 +29,9 @@
          at the start; at runtime DescriptionsFolder delivers the files of the folder as they are) -->
     <Content Update="Descriptions\*.portfolio.json" CopyToOutputDirectory="PreserveNewest" TargetPath="%(Filename)%(Extension)" />
     <Content Update="Descriptions\**" CopyToPublishDirectory="PreserveNewest" />
+    <!-- served from the project folder, not part of the build (build-designer.ps1, deleted descriptions) -->
+    <Content Remove="designer-dist\**;Descriptions\.trash\**" />
+    <None Remove="designer-dist\**;Descriptions\.trash\**" />
     <None Update="*.portfolio.json" CopyToOutputDirectory="PreserveNewest" />
     <!-- look and page template of a product ('ciDescriptionUrl' of the portfolio) -->
     <None Update="*.ci.json" CopyToOutputDirectory="PreserveNewest" />
